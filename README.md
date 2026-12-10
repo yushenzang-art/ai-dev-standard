@@ -1,0 +1,118 @@
+# AI 开发规范
+
+> 版本：`v0.7-draft`
+> 更新时间：`2026-12-11`
+> 当前阶段：技术栈基线与 AI Git 版本管理
+
+这是一套面向 AI 辅助开发的人工总览与规范入口。它不直接执行检查，也不代替 CI、测试、沙箱或发布系统。
+
+当前默认使用 Rust 开发后端，以安全性、资源效率和长期可维护性优先。每个项目仍需先说明自己是什么项目、在哪里验证、如何打包、如何交付到目标 Ubuntu 环境，以及失败后如何回滚。
+
+## 当前覆盖的业务
+
+| 类型 | 定义 | 主要交付物 |
+|---|---|---|
+| A：服务器 Web | 浏览器、客户端或 API 调用方访问 Ubuntu 服务器上的服务 | 可重复构建的 Web/API 服务包、配置、部署与回滚方案 |
+| B：本地应用 | 安装并运行在 Ubuntu 目标设备上的 GUI、CLI 或本地服务程序，当前不包含自建服务器联动 | 本地应用包、安装/升级/卸载方案、本地数据边界与回滚方案 |
+
+A 类型运行在 Ubuntu 服务器，B 类型运行在 Ubuntu 目标设备。不同 Ubuntu 版本、CPU 架构或运行方式不能默认视为等价。
+
+B 类型当前只定义单机应用。若后续需要“本地应用 + 自建服务器”联动，应新增或明确为第三种类型，重新确定协议、双端版本和兼容规则后再开发。
+
+## 默认技术基线
+
+| 领域 | 默认选择 | 当前状态 |
+|---|---|---|
+| 后端 | Rust | 已确认；无特殊情况全部使用 Rust |
+| Web 前端 | React + TypeScript + Vite | 已确认 |
+| 样式与组件 | Tailwind CSS + shadcn/ui | 已确认 |
+| 本地 GUI | Tauri + Rust + React | 保持现代界面和统一 Rust 后端 |
+| 服务器数据库 | PostgreSQL + SQLx | 已确认，编译期 SQL 检查 |
+| 本地应用数据库 | SQLite + SQLx | 推荐基线 |
+
+完整比较和例外条件见[技术选型参考](ai-dev-standard/references/tech-stack.md)，视觉、性能与测试规则见[React 前端规范](ai-dev-standard/references/frontend-react.md)，数据库规则见[PostgreSQL 与 SQLx](ai-dev-standard/references/database-postgres.md)，unsafe 与 Anneal 边界见[Rust 安全与 Anneal](ai-dev-standard/references/rust-safety.md)。
+
+## 默认 Git 工作流
+
+- `main` 始终保持可编译、可测试、可发布。
+- AI 的跨文件修改和实验在短生命周期任务分支进行。
+- 任务分支允许高频 WIP 检查点，合并到 `main` 前 squash 为清晰提交。
+- 大改前先形成干净工作树或检查点。
+- AI 连续失败时先审查 diff 和停止扩大修改，不默认执行破坏性回滚。
+- 项目规范、ADR、迁移、`.sqlx/` 和 lockfile 与代码一起版本化。
+- 不提交密钥、本地数据库、构建产物和日志。
+
+完整规则见[AI 项目 Git 与版本管理规范](ai-dev-standard/references/git-workflow.md)。
+
+## 项目启动顺序
+
+1. 确认项目属于 A、B，还是需要明确记录的第三种类型。
+2. 复制项目画像模板到目标项目的 `docs/PROJECT_PROFILE.md`。
+3. 填写生产/目标运行环境、本地验证环境、构建环境、打包产物和部署或安装方式。
+4. 为项目根目录填写项目级 `AGENTS.md`，只放该项目特有的命令、边界和约束。
+5. 写明验收标准、测试方式、产物冒烟、部署/安装检查和回滚步骤。
+6. 在完成上述内容后再让 AI 实施生产相关改动。
+
+## 文件结构
+
+```text
+.
+├── .gitattributes
+├── .gitignore
+├── README.md
+├── PROGRESS.md
+└── ai-dev-standard
+    ├── rules
+    │   └── AGENTS.md
+    ├── references
+    │   ├── database-postgres.md
+    │   ├── frontend-react.md
+    │   ├── git-workflow.md
+    │   ├── rust-safety.md
+    │   └── tech-stack.md
+    └── templates
+        ├── PROJECT_PROFILE.md
+        └── project-AGENTS.md
+```
+
+- [第一版全局规则](ai-dev-standard/rules/AGENTS.md)：给 Codex、dsh 和 Claude Code 使用的权威规则源。
+- [技术选型参考](ai-dev-standard/references/tech-stack.md)：Rust 默认基线，以及前端、数据库和基础库候选方案。
+- [React 前端规范](ai-dev-standard/references/frontend-react.md)：Vite、Tailwind、shadcn/ui、视觉、性能与测试规则。
+- [PostgreSQL 与 SQLx](ai-dev-standard/references/database-postgres.md)：编译期 SQL、迁移、事务、离线模式和集成测试。
+- [AI 项目 Git 与版本管理](ai-dev-standard/references/git-workflow.md)：分支、检查点、diff 审查、worktree 和发布标签。
+- [Rust 安全与 Anneal](ai-dev-standard/references/rust-safety.md)：Rust 安全门禁、Anneal 能力边界和引入方式。
+- [项目画像模板](ai-dev-standard/templates/PROJECT_PROFILE.md)：每个项目必须首先填写的环境和交付契约。
+- [项目级 AGENTS 模板](ai-dev-standard/templates/project-AGENTS.md)：只保存具体项目的命令、架构边界和特殊规则。
+- [进度同步](PROGRESS.md)：查看已经完成、正在处理、尚未开始的工作和文件变更。
+
+## 全局规则部署
+
+目前只创建了规则源，尚未安装或同步到个人全局目录。后续应使用一个权威源同步到以下位置：
+
+| 工具 | 默认全局位置 |
+|---|---|
+| Codex | `~/.codex/AGENTS.md` |
+| dsh | `~/.dsh/AGENTS.md` 或 `~/.agents/AGENTS.md` |
+| Claude Code | `~/.claude/CLAUDE.md` |
+
+项目级规则优先于全局规则。Claude Code 可以直接读取项目根目录的 `AGENTS.md`；旧版本或特殊环境可以在 `CLAUDE.md` 中使用 `@AGENTS.md` 作为兼容桥接。
+
+参考资料：
+
+- [Codex AGENTS.md 官方说明](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+- [dsh agent instructions](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/context/agent-instructions/README.md)
+- [Claude Code memory 文档](https://code.claude.com/docs/en/memory)
+
+## 当前边界
+
+`v0.7` 已建立项目分类、交付标准、Rust/React/SQLx 技术基线和 AI Git 工作流。以下内容尚未形成具体规范：
+
+- Rust 项目的具体 workspace、错误处理、日志和测试目录规则。
+- React 状态管理、鉴权页面和复杂表单的项目级模式。
+- Web 项目的 Docker、systemd、Nginx 和反向代理具体模板。
+- 本地应用的 deb、AppImage、可执行目录或其他打包格式选择。
+- 自动检查点提交、Git hooks 和远程分支保护的最终运行策略。
+- 密钥、配置、数据库备份恢复和零停机迁移模板。
+- CI/CD、自动部署、监控、告警和回滚演练。
+
+每增加一类规则，都必须同步更新 [PROGRESS.md](PROGRESS.md)。
