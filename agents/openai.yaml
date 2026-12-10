@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Development Standard"
+  short_description: "Bootstrap and audit AI-ready engineering standards"
+  default_prompt: "Use $ai-dev-standard to initialize, install, audit, or maintain an AI-developed project."

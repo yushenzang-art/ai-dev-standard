@@ -1,8 +1,8 @@
 # 进度同步
 
 > 最后更新：`2026-12-11`
-> 当前版本：`v0.10-draft`
-> 当前里程碑：`M8 工程级开发约定`
+> 当前版本：`v0.11.0`
+> 当前里程碑：`M9 可移植 Agent Skill`
 > Git 分支：`main`
 > 基线提交：`26a9af6`
 
@@ -22,6 +22,9 @@
 | 配置与启动校验 | 已完成初稿 | 已定义集中配置、Fail-Fast、环境隔离和 `.env.example` |
 | 日志与调试规范 | 已完成初稿 | 已定义 `tracing` JSON、日志级别、审计日志和敏感信息红线 |
 | Commit 类型规范 | 已完成初稿 | 保留 feat/fix/refactor/perf/test/docs/style/build/ci/chore/revert |
+| Agent Skill 包 | 已完成 | 已增加 `SKILL.md`、OpenAI UI 元数据和版本文件，并通过 Skill validator |
+| 跨工具部署脚本 | 已完成 | `.agents/skills` 覆盖 Codex/dsh，`.claude/skills` 覆盖 Claude Code，当前用户目录已安装 |
+| 新项目初始化脚本 | 已完成 | 已用 Type B 临时项目验证规则、Git、项目画像和双目录 Skill 部署 |
 | 环境与打包门禁 | 已完成初稿 | 要求声明生产、验证、构建环境和打包产物 |
 | 部署、安装与回滚门禁 | 已完成初稿 | 明确构建与部署/安装分离，并要求回滚方案 |
 | 项目级规则模板 | 已完成 | 已提供项目 `AGENTS.md` 模板 |
@@ -64,6 +67,8 @@
 | D-018 | 配置仅在启动边界集中读取、校验和脱敏 | 已确认 |
 | D-019 | Rust 服务使用 `tracing` 结构化日志，审计日志与普通日志分离 | 已确认 |
 | D-020 | Conventional Commits 保留 test/build/ci/perf/revert 等语义类型 | 已确认 |
+| D-021 | 规范仓库本身作为单一 Agent Skill 发布，并复制到工具特定目录 | 已确认 |
+| D-022 | 新项目通过初始化脚本部署规则和项目级 Skill | 已确认 |
 
 ## 待确定事项
 
@@ -81,6 +86,7 @@
 | O-010 | Biome、Knip、Clippy 阈值和模块边界检查的具体配置 | 架构与保洁自动门禁 | 在首个应用仓库中落地并验证 |
 | O-011 | OpenAPI 生成、Problem Details 中间件和前端错误映射 | API 契约一致性 | 在首个 Web 项目中实现 |
 | O-012 | 配置校验、日志字段和 Commitlint 的具体实现 | 配置/日志/提交门禁 | 在首个应用仓库中验证 |
+| O-013 | GitHub 仓库名称、可见性和发布 tag | Skill 分发与更新 | 完成本地验证后创建远程仓库 |
 
 ## 修改记录
 
@@ -96,19 +102,20 @@
 | CR-008 | 2026-12-11 | v0.8-draft | 增加 Web 项目仓库、Ubuntu 验证 VM 和生产环境开工门禁 | `README.md`、`PROGRESS.md`、`.gitignore`、`ai-dev-standard/rules/AGENTS.md`、`ai-dev-standard/references/git-workflow.md`、`ai-dev-standard/references/web-project-kickoff.md`、`ai-dev-standard/templates/PROJECT_PROFILE.md`、`ai-dev-standard/templates/project-AGENTS.md` | 文档链接与代码围栏有效；仓库、VM、生产环境门禁一致性检查通过；密钥扫描无命中 |
 | CR-009 | 2026-12-11 | v0.9-draft | 增加架构防腐红线、决策日志、根目录白名单和机器保洁工具链 | `README.md`、`PROGRESS.md`、`DECISIONS.md`、`.repo-allowlist`、`.gitignore`、`scripts/check_repository.py`、`ai-dev-standard/rules/AGENTS.md`、`ai-dev-standard/references/architecture-guardrails.md`、`ai-dev-standard/references/cleanliness.md`、`ai-dev-standard/references/frontend-react.md`、`ai-dev-standard/references/git-workflow.md`、`ai-dev-standard/references/tech-stack.md`、`ai-dev-standard/templates/DECISIONS.md`、`ai-dev-standard/templates/PROJECT_PROFILE.md`、`ai-dev-standard/templates/project-AGENTS.md` | 仓库检查脚本和 Python 语法通过；Markdown 链接、围栏、尾随空白、根目录白名单和密钥扫描通过 |
 | CR-010 | 2026-12-11 | v0.10-draft | 增加命名、API、迁移、配置、日志和 Commit 六套工程约定 | `README.md`、`PROGRESS.md`、`DECISIONS.md`、`ai-dev-standard/rules/AGENTS.md`、`ai-dev-standard/references/naming-conventions.md`、`api-contract.md`、`migration-conventions.md`、`configuration.md`、`logging.md`、`git-workflow.md`、`database-postgres.md`、`frontend-react.md`、`tech-stack.md`、`ai-dev-standard/templates/PROJECT_PROFILE.md`、`ai-dev-standard/templates/project-AGENTS.md` | 仓库检查脚本和 Python 语法通过；Markdown 链接、围栏、尾随空白、API/迁移/配置/日志/Commit 关键规则一致性检查通过 |
+| CR-011 | 2026-12-11 | v0.11.0 | 打包为可移植 Agent Skill，增加跨工具安装和新项目初始化脚本 | `README.md`、`PROGRESS.md`、`DECISIONS.md`、`.repo-allowlist`、`.gitignore`、`SKILL.md`、`VERSION`、`agents/openai.yaml`、`scripts/skill_deploy.py`、`scripts/init_project.py`、`ai-dev-standard/templates/PROJECT_README.md`、`PROJECT_PROGRESS.md`、`project-repo-allowlist`、`ai-dev-standard/rules/AGENTS.md` | Skill validator、Python 语法、仓库检查、临时 HOME 安装、覆盖备份、Type B 项目初始化和当前用户双目录安装通过 |
 
 ## 下一步
 
 1. 用一个真实的 A 类或 B 类项目完成 `PROJECT_PROFILE.md`。
 2. 对首个 Web 项目创建远程仓库并登记最终 URL。
 3. 创建干净 Ubuntu 验证 VM，记录快照并执行一次恢复验证。
-4. 根据首个应用项目确定 Rust workspace、React feature 目录、shared 边界和产物格式。
-5. 实现 OpenAPI、Problem Details、集中配置和 `tracing` 日志。
-6. 配置 Biome、Knip、Clippy 阈值、cargo-machete、Commitlint 和仓库检查脚本。
-7. 建立 Rust、React、SQLite/PostgreSQL 和 SQLx 的完整 CI 门禁。
-8. 补充首个 React Web 或 Tauri 本地应用专项规则。
-9. 实际执行一次本地打包和 Ubuntu 验证。
-10. 确认全局规则内容后，再同步到 Codex、dsh 和 Claude Code。
+4. 完成 Skill validator、临时 HOME 安装和新项目初始化测试。
+5. 创建 GitHub 私有仓库并推送首个可部署版本。
+6. 根据首个应用项目确定 Rust workspace、React feature 目录、shared 边界和产物格式。
+7. 实现 OpenAPI、Problem Details、集中配置和 `tracing` 日志。
+8. 配置 Biome、Knip、Clippy 阈值、cargo-machete、Commitlint 和仓库检查脚本。
+9. 建立 Rust、React、SQLite/PostgreSQL 和 SQLx 的完整 CI 门禁。
+10. 实际执行一次本地打包和 Ubuntu 验证。
 
 ## 同步约定
 

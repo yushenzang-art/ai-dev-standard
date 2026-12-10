@@ -1,6 +1,6 @@
 # 全局 AI 开发规则
 
-> 版本：`v0.10`
+> 版本：`v0.11`
 > 适用对象：Codex、dsh、Claude Code 及其他读取 `AGENTS.md` 的 coding agent
 > 默认目标：在本地完成构建与验证，将版本化产物部署或安装到目标 Ubuntu 环境
 
@@ -262,7 +262,17 @@ B 类 GUI 默认使用 Tauri + React。自定义 UI 不得因框架选择而变�
 
 只有实际执行过并通过的检查才能写“通过”。没有执行时必须写“未执行”。
 
-## 15. 规则维护
+## 15. Skill 与部署
+
+- 本规范同时作为 `ai-dev-standard` Agent Skill 维护。
+- Codex 与 dsh 的共享用户目录使用 `~/.agents/skills/ai-dev-standard`。
+- Claude Code 用户目录使用 `~/.claude/skills/ai-dev-standard`。
+- 项目级分别使用 `.agents/skills/ai-dev-standard` 与 `.claude/skills/ai-dev-standard`。
+- 安装或替换现有 Skill 前必须先检查目标；强制替换必须创建备份。
+- 新项目使用 `scripts/init_project.py` 初始化，不得手工复制不完整规则。
+- 修改 Skill 入口、脚本或模板后必须运行 Skill validator、仓库检查和部署自测。
+
+## 16. 规则维护
 
 - 同类 AI 错误出现两次后，应新增规则或自动检查。
 - 能写成脚本、lint、测试、hook 或 CI 的规则，不应只依赖自然语言。

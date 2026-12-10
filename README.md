@@ -1,8 +1,8 @@
 # AI 开发规范
 
-> 版本：`v0.10-draft`
+> 版本：`v0.11.0`
 > 更新时间：`2026-12-11`
-> 当前阶段：工程约定、架构防腐与机器保洁
+> 当前阶段：可移植 Agent Skill 与跨工具部署
 
 这是一套面向 AI 辅助开发的人工总览与规范入口。它不直接执行检查，也不代替 CI、测试、沙箱或发布系统。
 
@@ -84,6 +84,34 @@ A 类服务器 Web 在开始业务编码前必须确定：
 - [日志与调试规范](ai-dev-standard/references/logging.md)
 - [Git 与版本管理](ai-dev-standard/references/git-workflow.md)
 
+## 安装为 Agent Skill
+
+本仓库同时也是 `ai-dev-standard` Skill。
+
+为 Codex、DeepSeek Harness 和 Claude Code 安装用户级 Skill：
+
+```powershell
+python scripts/skill_deploy.py install --scope user --tool all
+```
+
+初始化一个新项目，并同时部署项目级 Skill：
+
+```powershell
+python scripts/init_project.py F:\path\to\new-project --name "My Project" --type A
+```
+
+检查安装状态：
+
+```powershell
+python scripts/skill_deploy.py doctor
+```
+
+| 工具 | 用户级 | 项目级 |
+|---|---|---|
+| Codex | `~/.agents/skills/ai-dev-standard` | `.agents/skills/ai-dev-standard` |
+| DeepSeek Harness | `~/.agents/skills/ai-dev-standard` | `.agents/skills/ai-dev-standard` |
+| Claude Code | `~/.claude/skills/ai-dev-standard` | `.claude/skills/ai-dev-standard` |
+
 ## 项目启动顺序
 
 1. 确认项目属于 A、B，还是需要明确记录的第三种类型。
@@ -104,9 +132,15 @@ A 类服务器 Web 在开始业务编码前必须确定：
 ├── .repo-allowlist
 ├── DECISIONS.md
 ├── README.md
+├── SKILL.md
+├── VERSION
 ├── PROGRESS.md
+├── agents
+│   └── openai.yaml
 ├── scripts
-│   └── check_repository.py
+│   ├── check_repository.py
+│   ├── init_project.py
+│   └── skill_deploy.py
 └── ai-dev-standard
     ├── rules
     │   └── AGENTS.md
@@ -126,11 +160,17 @@ A 类服务器 Web 在开始业务编码前必须确定：
     │   └── web-project-kickoff.md
     └── templates
         ├── DECISIONS.md
+        ├── PROJECT_README.md
+        ├── PROJECT_PROGRESS.md
         ├── PROJECT_PROFILE.md
-        └── project-AGENTS.md
+        ├── project-AGENTS.md
+        └── project-repo-allowlist
 ```
 
 - [第一版全局规则](ai-dev-standard/rules/AGENTS.md)：给 Codex、dsh 和 Claude Code 使用的权威规则源。
+- [Skill 入口](SKILL.md)：Codex、dsh 和 Claude Code 共用的 Agent Skill。
+- [跨工具安装脚本](scripts/skill_deploy.py)：安装到 `.agents/skills` 和 `.claude/skills`。
+- [新项目初始化脚本](scripts/init_project.py)：复制规则、模板、检查脚本和项目级 Skill。
 - [架构防腐红线](ai-dev-standard/references/architecture-guardrails.md)：文件/函数体积、业务域边界、重复实现和决策日志。
 - [命名规范](ai-dev-standard/references/naming-conventions.md)：React、Rust、数据库、REST 和环境变量命名。
 - [API 契约](ai-dev-standard/references/api-contract.md)：统一成功结构、RFC 9457 错误、状态码和 OpenAPI。
@@ -145,6 +185,8 @@ A 类服务器 Web 在开始业务编码前必须确定：
 - [Web 项目开工门禁](ai-dev-standard/references/web-project-kickoff.md)：仓库、Ubuntu 验证 VM、生产环境与产物验收。
 - [Rust 安全与 Anneal](ai-dev-standard/references/rust-safety.md)：Rust 安全门禁、Anneal 能力边界和引入方式。
 - [项目画像模板](ai-dev-standard/templates/PROJECT_PROFILE.md)：每个项目必须首先填写的环境和交付契约。
+- [项目 README 模板](ai-dev-standard/templates/PROJECT_README.md)：新项目入口。
+- [项目进度模板](ai-dev-standard/templates/PROJECT_PROGRESS.md)：新项目进度台账。
 - [决策日志模板](ai-dev-standard/templates/DECISIONS.md)：记录为什么采用某方案以及为什么拒绝其他方案。
 - [项目级 AGENTS 模板](ai-dev-standard/templates/project-AGENTS.md)：只保存具体项目的命令、架构边界和特殊规则。
 - [进度同步](PROGRESS.md)：查看已经完成、正在处理、尚未开始的工作和文件变更。
@@ -170,7 +212,7 @@ A 类服务器 Web 在开始业务编码前必须确定：
 
 ## 当前边界
 
-`v0.10` 已建立 Web 开工门禁、Rust/React/SQLx 技术基线、AI Git、架构防腐、机器保洁和六套工程约定。以下内容尚未形成具体规范：
+`v0.11.0` 已建立 Web 开工门禁、Rust/React/SQLx 技术基线、AI Git、架构防腐、机器保洁、六套工程约定和跨工具 Skill 部署。以下内容尚未形成具体规范：
 
 - Rust 项目的具体 workspace、错误处理、日志和测试目录规则。
 - React 状态管理、鉴权页面和复杂表单的项目级模式。

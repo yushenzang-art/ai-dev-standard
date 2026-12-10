@@ -18,8 +18,8 @@ REQUIRED_ROOT_FILES = (
     "DECISIONS.md",
     "PROGRESS.md",
     "README.md",
-    "ai-dev-standard",
 )
+SKILL_ROOT_FILES = ("SKILL.md", "VERSION", "agents")
 SOURCE_SUFFIXES = {".rs", ".ts", ".tsx", ".js", ".jsx", ".py", ".go"}
 TEXT_SUFFIXES = SOURCE_SUFFIXES | {".md", ".toml", ".yaml", ".yml", ".json", ".sql"}
 TEXT_FILENAMES = {".gitattributes", ".gitignore", ".repo-allowlist"}
@@ -60,6 +60,10 @@ def check_root(root: Path, allowed: set[str]) -> list[str]:
     for required in REQUIRED_ROOT_FILES:
         if not (root / required).exists():
             errors.append(f"required root entry is missing: {required}")
+    if (root / "ai-dev-standard").is_dir():
+        for required in SKILL_ROOT_FILES:
+            if not (root / required).exists():
+                errors.append(f"required skill entry is missing: {required}")
     return errors
 
 

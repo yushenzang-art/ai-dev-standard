@@ -28,6 +28,8 @@
 | 2026-12-11 | 配置只在启动边界集中读取并 Fail-Fast | 防止运行中途崩溃和散落配置读取 | 业务模块直接读取环境变量 | 配置来源模型发生重大变化 |
 | 2026-12-11 | Rust 服务使用 `tracing` 结构化 JSON 日志，审计日志分离 | 便于检索、追踪和脱敏 | `println!`/`dbg!` 调试日志、字符串拼接日志 | 统一观测平台要求其他协议 |
 | 2026-12-11 | Commit 保留 `test/build/ci/perf/revert` 等语义类型 | 避免把所有变更挤进 chore | 只保留 feat/fix/refactor/style/docs/chore | 项目采用 Git 平台强制的另一套规范 |
+| 2026-12-11 | 规范仓库同时打包为单一 `ai-dev-standard` Agent Skill | Codex 与 dsh 共用 `.agents/skills`，Claude 使用 `.claude/skills` | 为每个工具维护不同正文 | Agent Skills 标准或加载路径发生变化 |
+| 2026-12-11 | 新项目通过 `init_project.py` 部署规则和项目级 Skill | 避免手工复制不完整、版本漂移 | 手工复制模板 | 项目初始化需求明显分化 |
 
 ## 新增要求
 

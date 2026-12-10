@@ -54,6 +54,7 @@ temp/
 
 # Local worktrees
 .worktrees/
+*.backup-*
 
 # VM disks and exports
 *.vdi
