@@ -6,6 +6,8 @@
 
 - 首先阅读：`README.md`
 - 项目画像：`docs/PROJECT_PROFILE.md`
+- 决策日志：`docs/DECISIONS.md`
+- 进度记录：`docs/PROGRESS.md`
 - 任务规格：`docs/tasks/`
 - 架构决策：`docs/adr/`
 
@@ -55,7 +57,7 @@
 - 业务代码按 feature 组织，跨 feature 只能通过公开 API。
 - shared 只放至少两个业务域稳定复用的代码。
 - 新建工具、类型或组件前必须先搜索现有实现。
-- 架构采用或被拒绝的方案记录在 `DECISIONS.md`。
+- 架构采用或被拒绝的方案记录在 `docs/DECISIONS.md`。
 - 高影响架构变化另建 `docs/adr/`。
 
 ## 机器保洁

@@ -87,11 +87,15 @@ def command_init(args: argparse.Namespace) -> int:
     )
     copy_when_missing(
         TEMPLATE_ROOT / "DECISIONS.md",
-        target / "DECISIONS.md",
+        target / "docs" / "DECISIONS.md",
         args.force,
     )
     progress = (TEMPLATE_ROOT / "PROJECT_PROGRESS.md").read_text(encoding="utf-8")
-    write_when_missing(target / "PROGRESS.md", progress.replace("{{DATE}}", today), args.force)
+    write_when_missing(
+        target / "docs" / "PROGRESS.md",
+        progress.replace("{{DATE}}", today),
+        args.force,
+    )
     readme = (TEMPLATE_ROOT / "PROJECT_README.md").read_text(encoding="utf-8")
     write_when_missing(target / "README.md", readme.replace("{{PROJECT_NAME}}", project_name), args.force)
 
@@ -110,7 +114,6 @@ def command_init(args: argparse.Namespace) -> int:
         target / "scripts" / "check_repository.py",
         args.force,
     )
-    (target / ".scratch").mkdir(exist_ok=True)
 
     if not args.no_project_skills:
         for skill_target in install_targets("project", "auto", Path.home(), target):

@@ -2,7 +2,7 @@
 name: ai-dev-standard
 description: Initialize, audit, or maintain AI-developed software projects using a portable engineering standard. Use when starting a new Web or local Ubuntu project, installing project rules for Codex, DeepSeek Harness, or Claude Code, defining architecture/testing/security/Git policies, or auditing an existing repository for AI-development hygiene.
 metadata:
-  version: "0.12.0"
+  version: "0.13.0"
 ---
 
 # AI Development Standard
@@ -42,10 +42,10 @@ Useful options:
 The initializer copies:
 
 - `AGENTS.md`
-- `DECISIONS.md`
-- `PROGRESS.md`
 - `README.md` when absent
 - `docs/PROJECT_PROFILE.md`
+- `docs/DECISIONS.md`
+- `docs/PROGRESS.md`
 - `.gitignore`
 - `.gitattributes`
 - `.repo-allowlist`
@@ -54,6 +54,22 @@ The initializer copies:
 - the skill into `.claude/skills/ai-dev-standard`
 
 Project Skill deployment is automatic: Codex and dsh use the shared `.agents/skills` directory, while Claude Code uses `.claude/skills`. Directories for agents that are not installed are not created.
+
+The default generated project keeps the root compact:
+
+```text
+AGENTS.md
+README.md
+.gitattributes
+.gitignore
+.repo-allowlist
+.agents/          # only when Codex or dsh is detected
+.claude/          # only when Claude Code is detected
+docs/
+scripts/
+```
+
+Do not pre-create `.scratch/`; create it only when temporary files are needed.
 
 Do not invent production settings. Unknown production values remain explicitly unresolved.
 
@@ -133,7 +149,7 @@ Load only the references needed for the current mode.
 - Keep `main` buildable, tested, and releasable.
 - Treat AI-generated code as untrusted until checks pass.
 - Never claim completion without actual command output and a verification receipt.
-- Update `PROGRESS.md` and `DECISIONS.md` when the standard or project decisions change.
+- Update `docs/PROGRESS.md` and `docs/DECISIONS.md` when project status or decisions change. This source skill repository keeps its own root-level progress and decision log.
 
 ## Audit
 

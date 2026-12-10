@@ -1,12 +1,12 @@
 # 进度同步
 
 > 最后更新：`2026-12-11`
-> 当前版本：`v0.12.0`
+> 当前版本：`v0.13.0`
 > 当前里程碑：`M9 可移植 Agent Skill`
 > Git 分支：`main`
 > 基线提交：`26a9af6`
 > GitHub：`https://github.com/yushenzang-art/ai-dev-standard`
-> Release：`https://github.com/yushenzang-art/ai-dev-standard/releases/tag/v0.12.0`
+> Release：`https://github.com/yushenzang-art/ai-dev-standard/releases/tag/v0.13.0`
 
 ## 当前进度
 
@@ -34,6 +34,7 @@
 | GitHub 公开分发 | 已完成 | 仓库已改为公开，匿名可读取 `INSTALL_FOR_AGENTS.md` |
 | Skill 重复发现修复 | 已完成初稿 | 默认只安装主路径；兼容路径改为可选；备份移出 `skills/` 扫描区 |
 | Agent 自动检测部署 | 已完成初稿 | 仅按实际安装的工具创建项目 Skill 目录，不再默认生成空 `.dsh` |
+| 精简项目布局 | 已完成初稿 | 进度、决策和画像移入 `docs/`，不再预创建 `.scratch/` |
 | 环境与打包门禁 | 已完成初稿 | 要求声明生产、验证、构建环境和打包产物 |
 | 部署、安装与回滚门禁 | 已完成初稿 | 明确构建与部署/安装分离，并要求回滚方案 |
 | 项目级规则模板 | 已完成 | 已提供项目 `AGENTS.md` 模板 |
@@ -83,6 +84,7 @@
 | D-025 | 仓库公开，Codex 使用 `$skill-installer`，其他 Agent 按 `INSTALL_FOR_AGENTS.md` 安装 | 已确认 |
 | D-026 | 默认只安装一个 Codex/dsh 共享副本和一个 Claude 副本，兼容路径仅按需启用 | 已确认 |
 | D-027 | 新项目按实际检测到的 Agent 创建规则目录，`--tool` 可显式覆盖 | 已确认 |
+| D-028 | 新项目默认使用精简根目录，长期文档收纳到 `docs/` | 已确认 |
 
 ## 待确定事项
 
@@ -119,6 +121,7 @@
 | CR-012 | 2026-12-11 | v0.11.1 | 修复新会话 Skill 发现并增加面向 Agent 的一句话安装协议 | `README.md`、`PROGRESS.md`、`DECISIONS.md`、`.repo-allowlist`、`VERSION`、`SKILL.md`、`INSTALL_FOR_AGENTS.md`、`scripts/skill_deploy.py`、`scripts/check_repository.py`、`ai-dev-standard/templates/project-repo-allowlist` | 四路径临时 HOME 安装、doctor、Type A/B 项目初始化、项目目录白名单、Skill validator、全新 Codex CLI 会话发现、公开仓库匿名读取和 `$skill-installer` 安装 `v0.11.1` 通过 |
 | CR-013 | 2026-12-11 | v0.11.2 | 修复备份和兼容路径导致的同名 Skill 重复显示 | `README.md`、`PROGRESS.md`、`DECISIONS.md`、`VERSION`、`SKILL.md`、`INSTALL_FOR_AGENTS.md`、`scripts/skill_deploy.py` | 默认双路径与可选四路径安装通过；备份移出扫描区；全新 Codex CLI 会话统计 `ai-dev-standard` 为 1 个 |
 | CR-014 | 2026-12-11 | v0.12.0 | 安装器改为自动检测 Agent，并按检测结果创建项目 Skill 目录 | `README.md`、`PROGRESS.md`、`DECISIONS.md`、`VERSION`、`SKILL.md`、`INSTALL_FOR_AGENTS.md`、`scripts/skill_deploy.py`、`scripts/init_project.py`、`ai-dev-standard/templates/PROJECT_README.md` | 自动检测 Codex/Claude；默认安装仅生成 `.agents`、`.claude`；新项目未生成 `.dsh`；Skill validator、仓库检查和全新 Codex CLI 同名计数为 1 通过 |
+| CR-015 | 2026-12-11 | v0.13.0 | 精简新项目根目录并将进度、决策、项目画像收纳到 `docs/` | `README.md`、`PROGRESS.md`、`DECISIONS.md`、`VERSION`、`SKILL.md`、`INSTALL_FOR_AGENTS.md`、`scripts/init_project.py`、`scripts/check_repository.py`、`ai-dev-standard/templates/PROJECT_README.md`、`project-AGENTS.md`、`project-repo-allowlist` | 临时 Type A 项目仅生成精简根目录；未生成根级进度/决策文件、`.scratch`、`.dsh`；项目保洁检查和 Skill validator 通过 |
 
 ## 下一步
 

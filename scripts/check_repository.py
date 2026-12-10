@@ -11,15 +11,21 @@ from pathlib import Path
 
 
 MAX_SOURCE_LINES = 300
-REQUIRED_ROOT_FILES = (
+COMMON_REQUIRED_FILES = (
     ".gitattributes",
     ".gitignore",
     ".repo-allowlist",
-    "DECISIONS.md",
-    "PROGRESS.md",
     "README.md",
 )
 SKILL_ROOT_FILES = ("SKILL.md", "VERSION", "INSTALL_FOR_AGENTS.md", "agents")
+STANDARD_ROOT_FILES = ("DECISIONS.md", "PROGRESS.md")
+PROJECT_REQUIRED_FILES = (
+    "AGENTS.md",
+    "docs/PROJECT_PROFILE.md",
+    "docs/DECISIONS.md",
+    "docs/PROGRESS.md",
+    "scripts/check_repository.py",
+)
 SOURCE_SUFFIXES = {".rs", ".ts", ".tsx", ".js", ".jsx", ".py", ".go"}
 TEXT_SUFFIXES = SOURCE_SUFFIXES | {".md", ".toml", ".yaml", ".yml", ".json", ".sql"}
 TEXT_FILENAMES = {".gitattributes", ".gitignore", ".repo-allowlist"}
@@ -57,13 +63,20 @@ def check_root(root: Path, allowed: set[str]) -> list[str]:
         if is_git_ignored(root, name):
             continue
         errors.append(f"root entry is not allowlisted: {name}")
-    for required in REQUIRED_ROOT_FILES:
+    for required in COMMON_REQUIRED_FILES:
         if not (root / required).exists():
             errors.append(f"required root entry is missing: {required}")
     if (root / "ai-dev-standard").is_dir():
+        for required in STANDARD_ROOT_FILES:
+            if not (root / required).exists():
+                errors.append(f"required standard entry is missing: {required}")
         for required in SKILL_ROOT_FILES:
             if not (root / required).exists():
                 errors.append(f"required skill entry is missing: {required}")
+    else:
+        for required in PROJECT_REQUIRED_FILES:
+            if not (root / required).exists():
+                errors.append(f"required project entry is missing: {required}")
     return errors
 
 

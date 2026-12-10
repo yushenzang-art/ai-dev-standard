@@ -1,6 +1,6 @@
 # AI 开发规范
 
-> 版本：`v0.12.0`
+> 版本：`v0.13.0`
 > 更新时间：`2026-12-11`
 > 当前阶段：可移植 Agent Skill 与跨工具部署
 
@@ -105,6 +105,22 @@ python scripts/skill_deploy.py install --scope user
 ```powershell
 python scripts/init_project.py F:\path\to\new-project --name "My Project" --type A
 ```
+
+生成的项目使用精简根目录：
+
+```text
+AGENTS.md
+README.md
+.gitattributes
+.gitignore
+.repo-allowlist
+.agents/          # 检测到 Codex/dsh 时
+.claude/          # 检测到 Claude Code 时
+docs/
+scripts/
+```
+
+`PROJECT_PROFILE.md`、`PROGRESS.md` 和 `DECISIONS.md` 统一放在 `docs/`。`.scratch/` 只在确有临时文件时创建。
 
 检查安装状态：
 
@@ -261,7 +277,7 @@ Agent 应执行的安全流程：
 
 ## 当前边界
 
-`v0.12.0` 已建立 Web 开工门禁、Rust/React/SQLx 技术基线、AI Git、架构防腐、机器保洁、六套工程约定和跨工具 Skill 部署。以下内容尚未形成具体规范：
+`v0.13.0` 已建立 Web 开工门禁、Rust/React/SQLx 技术基线、AI Git、架构防腐、机器保洁、六套工程约定和跨工具 Skill 部署。以下内容尚未形成具体规范：
 
 - Rust 项目的具体 workspace、错误处理、日志和测试目录规则。
 - React 状态管理、鉴权页面和复杂表单的项目级模式。
