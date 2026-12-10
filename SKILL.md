@@ -2,7 +2,7 @@
 name: ai-dev-standard
 description: Initialize, audit, or maintain AI-developed software projects using a portable engineering standard. Use when starting a new Web or local Ubuntu project, installing project rules for Codex, DeepSeek Harness, or Claude Code, defining architecture/testing/security/Git policies, or auditing an existing repository for AI-development hygiene.
 metadata:
-  version: "0.11.2"
+  version: "0.12.0"
 ---
 
 # AI Development Standard
@@ -53,6 +53,8 @@ The initializer copies:
 - the skill into `.agents/skills/ai-dev-standard`
 - the skill into `.claude/skills/ai-dev-standard`
 
+Project Skill deployment is automatic: Codex and dsh use the shared `.agents/skills` directory, while Claude Code uses `.claude/skills`. Directories for agents that are not installed are not created.
+
 Do not invent production settings. Unknown production values remain explicitly unresolved.
 
 ## Install The Skill
@@ -65,17 +67,19 @@ Default installation uses one discoverable location per agent:
 
 Optional compatibility paths are `~/.codex/skills/ai-dev-standard` and `~/.dsh/skills/ai-dev-standard`. Add `--compat-paths` only when the primary location is not discovered; do not install both unless needed, because Codex can list duplicate skill names.
 
-Install for all supported user-level agents:
+Install automatically for detected agents:
 
 ```bash
-python <skill-dir>/scripts/skill_deploy.py install --scope user --tool all
+python <skill-dir>/scripts/skill_deploy.py install --scope user
 ```
 
 Install into a project:
 
 ```bash
-python <skill-dir>/scripts/skill_deploy.py install --scope project --project-root <project-dir> --tool all
+python <skill-dir>/scripts/skill_deploy.py install --scope project --project-root <project-dir>
 ```
+
+Use `--tool codex`, `--tool dsh`, `--tool claude`, or `--tool all` to override detection.
 
 Use `--dry-run` first when replacing an existing installation. Existing targets require `--force`; forced replacement creates a timestamped backup.
 Backups are written outside the `skills/` discovery roots under a sibling `skill-backups/` directory.

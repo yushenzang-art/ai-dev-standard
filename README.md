@@ -1,6 +1,6 @@
 # AI 开发规范
 
-> 版本：`v0.11.2`
+> 版本：`v0.12.0`
 > 更新时间：`2026-12-11`
 > 当前阶段：可移植 Agent Skill 与跨工具部署
 
@@ -94,13 +94,13 @@ A 类服务器 Web 在开始业务编码前必须确定：
 git clone https://github.com/yushenzang-art/ai-dev-standard.git
 ```
 
-为 Codex、DeepSeek Harness 和 Claude Code 安装用户级 Skill：
+自动检测本机 Codex、DeepSeek Harness 和 Claude Code，并安装用户级 Skill：
 
 ```powershell
-python scripts/skill_deploy.py install --scope user --tool all
+python scripts/skill_deploy.py install --scope user
 ```
 
-初始化一个新项目，并同时部署项目级 Skill：
+初始化一个新项目，并根据检测结果部署项目级 Skill：
 
 ```powershell
 python scripts/init_project.py F:\path\to\new-project --name "My Project" --type A
@@ -119,6 +119,16 @@ python scripts/skill_deploy.py doctor
 | Claude Code | `~/.claude/skills/ai-dev-standard` | `.claude/skills/ai-dev-standard` |
 
 旧版或特殊环境无法发现主路径时，可加 `--compat-paths` 写入 `~/.codex/skills` 或 `~/.dsh/skills`。不要同时安装主路径和兼容路径，否则 Codex 可能显示多个同名 Skill。备份文件会写入不参与扫描的 `skill-backups/`。
+
+默认检测规则：
+
+| 工具 | 检测依据 | 项目目录 |
+|---|---|---|
+| Codex | `codex` 命令或 `~/.codex` | `.agents/` |
+| DeepSeek Harness | `dsh` 命令或 `DSH_HOME` | `.agents/` |
+| Claude Code | `claude` 命令或 `~/.claude` | `.claude/` |
+
+使用 `--tool codex|dsh|claude|all` 可以覆盖自动检测。项目初始化不会为未安装的 Agent 创建空目录。
 
 ### 一句话让 Agent 安装
 
@@ -251,7 +261,7 @@ Agent 应执行的安全流程：
 
 ## 当前边界
 
-`v0.11.2` 已建立 Web 开工门禁、Rust/React/SQLx 技术基线、AI Git、架构防腐、机器保洁、六套工程约定和跨工具 Skill 部署。以下内容尚未形成具体规范：
+`v0.12.0` 已建立 Web 开工门禁、Rust/React/SQLx 技术基线、AI Git、架构防腐、机器保洁、六套工程约定和跨工具 Skill 部署。以下内容尚未形成具体规范：
 
 - Rust 项目的具体 workspace、错误处理、日志和测试目录规则。
 - React 状态管理、鉴权页面和复杂表单的项目级模式。

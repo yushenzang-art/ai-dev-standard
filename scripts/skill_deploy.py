@@ -40,6 +40,30 @@ def copy_ignore(_directory: str, names: list[str]) -> set[str]:
     }
 
 
+def detect_tools(home: Path) -> set[str]:
+    detected = set()
+    if shutil.which("codex") or (home / ".codex").exists():
+        detected.add("codex")
+    if shutil.which("dsh") or os.environ.get("DSH_HOME"):
+        detected.add("dsh")
+    if shutil.which("claude") or (home / ".claude").exists():
+        detected.add("claude")
+    return detected
+
+
+def resolve_tools(tool: str, home: Path) -> set[str]:
+    if tool == "all":
+        return {"codex", "dsh", "claude"}
+    if tool == "auto":
+        detected = detect_tools(home)
+        if not detected:
+            raise ValueError(
+                "no supported coding agent was detected; pass --tool explicitly"
+            )
+        return detected
+    return {tool}
+
+
 def install_targets(
     scope: str,
     tool: str,
@@ -47,6 +71,7 @@ def install_targets(
     project_root: Path | None,
     compat_paths: bool = False,
 ) -> list[Path]:
+    tools = resolve_tools(tool, home)
     if scope == "user":
         agents_target = home / ".agents" / "skills" / SKILL_NAME
         codex_target = home / ".codex" / "skills" / SKILL_NAME
@@ -62,15 +87,13 @@ def install_targets(
         claude_target = project_root / ".claude" / "skills" / SKILL_NAME
 
     targets = []
-    if tool in {"all", "codex"}:
+    if "codex" in tools or "dsh" in tools:
         targets.append(agents_target)
-        if compat_paths:
-            targets.append(codex_target)
-    if tool in {"all", "dsh"}:
-        targets.append(agents_target)
-        if compat_paths:
-            targets.append(dsh_target)
-    if tool in {"all", "claude"}:
+    if compat_paths and "codex" in tools:
+        targets.append(codex_target)
+    if compat_paths and "dsh" in tools:
+        targets.append(dsh_target)
+    if "claude" in tools:
         targets.append(claude_target)
     return list(dict.fromkeys(targets))
 
@@ -138,11 +161,13 @@ def command_install(args: argparse.Namespace) -> int:
 
 def command_doctor(args: argparse.Namespace) -> int:
     home = Path(args.home).expanduser()
+    detected = detect_tools(home)
     targets = install_targets("user", "all", home, None)
     compatibility_targets = install_targets("user", "all", home, None, True)
     compatibility_only = [target for target in compatibility_targets if target not in targets]
     print(f"Source: {SOURCE_ROOT}")
     print(f"Source version: {read_version()}")
+    print(f"Detected tools: {', '.join(sorted(detected)) or 'none'}")
     for target in targets:
         installed = read_version(target) if target.exists() else "not installed"
         print(f"{target}: {installed}")
@@ -163,7 +188,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     install_parser = subparsers.add_parser("install")
     install_parser.add_argument("--scope", choices=("user", "project"), required=True)
-    install_parser.add_argument("--tool", choices=("all", "codex", "dsh", "claude"), default="all")
+    install_parser.add_argument(
+        "--tool",
+        choices=("auto", "all", "codex", "dsh", "claude"),
+        default="auto",
+    )
     install_parser.add_argument("--project-root")
     install_parser.add_argument("--home", default=str(Path.home()))
     install_parser.add_argument("--force", action="store_true")

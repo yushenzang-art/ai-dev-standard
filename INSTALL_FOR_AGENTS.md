@@ -14,7 +14,7 @@ When the user gives this repository URL and asks to install the Skill:
 4. Run:
 
 ```bash
-python scripts/skill_deploy.py install --scope user --tool all
+python scripts/skill_deploy.py install --scope user
 python scripts/skill_deploy.py doctor
 ```
 
@@ -28,6 +28,8 @@ Codex current:       ~/.agents/skills/ai-dev-standard
 DeepSeek shared:     ~/.agents/skills/ai-dev-standard
 Claude Code:         ~/.claude/skills/ai-dev-standard
 ```
+
+The installer auto-detects which agents are present and only creates the corresponding project directories. Use `--tool all` only when every target must be installed explicitly.
 
 Compatibility paths `~/.codex/skills/ai-dev-standard` and `~/.dsh/skills/ai-dev-standard` are optional and require `--compat-paths`. Do not install both the primary and compatibility copies unless the host cannot discover the primary path, because duplicate skill names may be listed.
 
@@ -46,4 +48,4 @@ python scripts/check_repository.py
 python <codex-skill-creator>/scripts/quick_validate.py .
 ```
 
-The expected doctor output contains version `0.11.2`.
+The expected doctor output contains version `0.12.0`.

@@ -113,7 +113,7 @@ def command_init(args: argparse.Namespace) -> int:
     (target / ".scratch").mkdir(exist_ok=True)
 
     if not args.no_project_skills:
-        for skill_target in install_targets("project", "all", Path.home(), target):
+        for skill_target in install_targets("project", "auto", Path.home(), target):
             copy_skill(skill_target, force=args.force)
 
     if not args.no_git_init:

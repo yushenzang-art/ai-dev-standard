@@ -1,12 +1,12 @@
 # 进度同步
 
 > 最后更新：`2026-12-11`
-> 当前版本：`v0.11.2`
+> 当前版本：`v0.12.0`
 > 当前里程碑：`M9 可移植 Agent Skill`
 > Git 分支：`main`
 > 基线提交：`26a9af6`
 > GitHub：`https://github.com/yushenzang-art/ai-dev-standard`
-> Release：`https://github.com/yushenzang-art/ai-dev-standard/releases/tag/v0.11.2`
+> Release：`https://github.com/yushenzang-art/ai-dev-standard/releases/tag/v0.12.0`
 
 ## 当前进度
 
@@ -28,11 +28,12 @@
 | 跨工具部署脚本 | 已完成 | `.agents/skills` 覆盖 Codex/dsh，`.claude/skills` 覆盖 Claude Code，当前用户目录已安装 |
 | 新项目初始化脚本 | 已完成 | 已用 Type B 临时项目验证规则、Git、项目画像和双目录 Skill 部署 |
 | GitHub 发布 | 已完成 | 已创建私有仓库并推送 `main` 与 `v0.11.0` tag |
-| 多路径 Skill 发现 | 已完成初稿 | 同时写入 `.agents`、`.codex`、`.dsh` 和 `.claude` 兼容目录 |
+| 多路径 Skill 发现 | 已被 D-027 取代 | 0.12.0 改为自动检测；兼容路径仅在显式启用时创建 |
 | Agent 一句话安装 | 已完成初稿 | 新增 `INSTALL_FOR_AGENTS.md` 和安全克隆安装提示词 |
 | Skill 自助安装验证 | 已完成 | Codex `$skill-installer` 已从公开仓库根目录安装 `v0.11.1` 并通过检查 |
 | GitHub 公开分发 | 已完成 | 仓库已改为公开，匿名可读取 `INSTALL_FOR_AGENTS.md` |
 | Skill 重复发现修复 | 已完成初稿 | 默认只安装主路径；兼容路径改为可选；备份移出 `skills/` 扫描区 |
+| Agent 自动检测部署 | 已完成初稿 | 仅按实际安装的工具创建项目 Skill 目录，不再默认生成空 `.dsh` |
 | 环境与打包门禁 | 已完成初稿 | 要求声明生产、验证、构建环境和打包产物 |
 | 部署、安装与回滚门禁 | 已完成初稿 | 明确构建与部署/安装分离，并要求回滚方案 |
 | 项目级规则模板 | 已完成 | 已提供项目 `AGENTS.md` 模板 |
@@ -81,6 +82,7 @@
 | D-024 | 安装器同时部署 Codex/dsh 当前路径和兼容路径，避免新会话无法发现 | 已确认 |
 | D-025 | 仓库公开，Codex 使用 `$skill-installer`，其他 Agent 按 `INSTALL_FOR_AGENTS.md` 安装 | 已确认 |
 | D-026 | 默认只安装一个 Codex/dsh 共享副本和一个 Claude 副本，兼容路径仅按需启用 | 已确认 |
+| D-027 | 新项目按实际检测到的 Agent 创建规则目录，`--tool` 可显式覆盖 | 已确认 |
 
 ## 待确定事项
 
@@ -116,13 +118,14 @@
 | CR-011 | 2026-12-11 | v0.11.0 | 打包为可移植 Agent Skill，增加跨工具安装和新项目初始化脚本 | `README.md`、`PROGRESS.md`、`DECISIONS.md`、`.repo-allowlist`、`.gitignore`、`SKILL.md`、`VERSION`、`agents/openai.yaml`、`scripts/skill_deploy.py`、`scripts/init_project.py`、`ai-dev-standard/templates/PROJECT_README.md`、`PROJECT_PROGRESS.md`、`project-repo-allowlist`、`ai-dev-standard/rules/AGENTS.md` | Skill validator、Python 语法、仓库检查、临时 HOME 安装、覆盖备份、Type B 项目初始化、当前用户双目录安装、GitHub 私有仓库、`v0.11.0` tag 与 Release 通过 |
 | CR-012 | 2026-12-11 | v0.11.1 | 修复新会话 Skill 发现并增加面向 Agent 的一句话安装协议 | `README.md`、`PROGRESS.md`、`DECISIONS.md`、`.repo-allowlist`、`VERSION`、`SKILL.md`、`INSTALL_FOR_AGENTS.md`、`scripts/skill_deploy.py`、`scripts/check_repository.py`、`ai-dev-standard/templates/project-repo-allowlist` | 四路径临时 HOME 安装、doctor、Type A/B 项目初始化、项目目录白名单、Skill validator、全新 Codex CLI 会话发现、公开仓库匿名读取和 `$skill-installer` 安装 `v0.11.1` 通过 |
 | CR-013 | 2026-12-11 | v0.11.2 | 修复备份和兼容路径导致的同名 Skill 重复显示 | `README.md`、`PROGRESS.md`、`DECISIONS.md`、`VERSION`、`SKILL.md`、`INSTALL_FOR_AGENTS.md`、`scripts/skill_deploy.py` | 默认双路径与可选四路径安装通过；备份移出扫描区；全新 Codex CLI 会话统计 `ai-dev-standard` 为 1 个 |
+| CR-014 | 2026-12-11 | v0.12.0 | 安装器改为自动检测 Agent，并按检测结果创建项目 Skill 目录 | `README.md`、`PROGRESS.md`、`DECISIONS.md`、`VERSION`、`SKILL.md`、`INSTALL_FOR_AGENTS.md`、`scripts/skill_deploy.py`、`scripts/init_project.py`、`ai-dev-standard/templates/PROJECT_README.md` | 自动检测 Codex/Claude；默认安装仅生成 `.agents`、`.claude`；新项目未生成 `.dsh`；Skill validator、仓库检查和全新 Codex CLI 同名计数为 1 通过 |
 
 ## 下一步
 
 1. 用一个真实的 A 类或 B 类项目完成 `PROJECT_PROFILE.md`。
 2. 对首个 Web 项目创建远程仓库并登记最终 URL。
 3. 创建干净 Ubuntu 验证 VM，记录快照并执行一次恢复验证。
-4. 完成四路径临时 HOME 安装和新项目初始化回归测试。
+4. 完成自动检测、默认双路径和可选兼容路径的安装回归测试。
 5. 安装到当前用户全部兼容目录并重启后验证新对话可发现 Skill。
 6. 根据首个应用项目确定 Rust workspace、React feature 目录、shared 边界和产物格式。
 7. 实现 OpenAPI、Problem Details、集中配置和 `tracing` 日志。
