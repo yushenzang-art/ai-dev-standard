@@ -31,6 +31,7 @@
 | 2026-12-11 | 规范仓库同时打包为单一 `ai-dev-standard` Agent Skill | Codex 与 dsh 共用 `.agents/skills`，Claude 使用 `.claude/skills` | 为每个工具维护不同正文 | Agent Skills 标准或加载路径发生变化 |
 | 2026-12-11 | 新项目通过 `init_project.py` 部署规则和项目级 Skill | 避免手工复制不完整、版本漂移 | 手工复制模板 | 项目初始化需求明显分化 |
 | 2026-12-11 | 用户级安装同时写入 `.agents`、`.codex`、`.dsh` 和 `.claude` 兼容路径 | 解决不同版本和新会话的 Skill 发现差异 | 只写单一 `.agents/skills` | 各工具官方路径稳定且无需兼容层 |
+| 2026-12-11 | 公开 GitHub 仓库并支持一句话安装 | 让 Agent 无凭据读取安装说明并自助部署 | 私有仓库、要求人工配置凭据 | 仓库包含不能公开的资产或策略 |
 
 ## 新增要求
 

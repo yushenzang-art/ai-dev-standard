@@ -120,6 +120,15 @@ python scripts/skill_deploy.py doctor
 
 ### 一句话让 Agent 安装
 
+Codex 可以使用内置安装器：
+
+```text
+使用 $skill-installer，从 https://github.com/yushenzang-art/ai-dev-standard
+的仓库根目录安装 ai-dev-standard，来源 ref 使用 main。
+```
+
+其他 Agent 可以接收下面的通用提示：
+
 把下面整段发给 Codex、DeepSeek Harness 或 Claude Code：
 
 ```text

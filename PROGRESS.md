@@ -6,7 +6,7 @@
 > Git 分支：`main`
 > 基线提交：`26a9af6`
 > GitHub：`https://github.com/yushenzang-art/ai-dev-standard`
-> Release：`https://github.com/yushenzang-art/ai-dev-standard/releases/tag/v0.11.0`
+> Release：`https://github.com/yushenzang-art/ai-dev-standard/releases/tag/v0.11.1`
 
 ## 当前进度
 
@@ -30,6 +30,8 @@
 | GitHub 发布 | 已完成 | 已创建私有仓库并推送 `main` 与 `v0.11.0` tag |
 | 多路径 Skill 发现 | 已完成初稿 | 同时写入 `.agents`、`.codex`、`.dsh` 和 `.claude` 兼容目录 |
 | Agent 一句话安装 | 已完成初稿 | 新增 `INSTALL_FOR_AGENTS.md` 和安全克隆安装提示词 |
+| Skill 自助安装验证 | 已完成 | Codex `$skill-installer` 已从公开仓库根目录安装 `v0.11.1` 并通过检查 |
+| GitHub 公开分发 | 已完成 | 仓库已改为公开，匿名可读取 `INSTALL_FOR_AGENTS.md` |
 | 环境与打包门禁 | 已完成初稿 | 要求声明生产、验证、构建环境和打包产物 |
 | 部署、安装与回滚门禁 | 已完成初稿 | 明确构建与部署/安装分离，并要求回滚方案 |
 | 项目级规则模板 | 已完成 | 已提供项目 `AGENTS.md` 模板 |
@@ -76,6 +78,7 @@
 | D-022 | 新项目通过初始化脚本部署规则和项目级 Skill | 已确认 |
 | D-023 | Skill 发布到私有 GitHub 仓库 `yushenzang-art/ai-dev-standard` | 已确认 |
 | D-024 | 安装器同时部署 Codex/dsh 当前路径和兼容路径，避免新会话无法发现 | 已确认 |
+| D-025 | 仓库公开，Codex 使用 `$skill-installer`，其他 Agent 按 `INSTALL_FOR_AGENTS.md` 安装 | 已确认 |
 
 ## 待确定事项
 
@@ -109,7 +112,7 @@
 | CR-009 | 2026-12-11 | v0.9-draft | 增加架构防腐红线、决策日志、根目录白名单和机器保洁工具链 | `README.md`、`PROGRESS.md`、`DECISIONS.md`、`.repo-allowlist`、`.gitignore`、`scripts/check_repository.py`、`ai-dev-standard/rules/AGENTS.md`、`ai-dev-standard/references/architecture-guardrails.md`、`ai-dev-standard/references/cleanliness.md`、`ai-dev-standard/references/frontend-react.md`、`ai-dev-standard/references/git-workflow.md`、`ai-dev-standard/references/tech-stack.md`、`ai-dev-standard/templates/DECISIONS.md`、`ai-dev-standard/templates/PROJECT_PROFILE.md`、`ai-dev-standard/templates/project-AGENTS.md` | 仓库检查脚本和 Python 语法通过；Markdown 链接、围栏、尾随空白、根目录白名单和密钥扫描通过 |
 | CR-010 | 2026-12-11 | v0.10-draft | 增加命名、API、迁移、配置、日志和 Commit 六套工程约定 | `README.md`、`PROGRESS.md`、`DECISIONS.md`、`ai-dev-standard/rules/AGENTS.md`、`ai-dev-standard/references/naming-conventions.md`、`api-contract.md`、`migration-conventions.md`、`configuration.md`、`logging.md`、`git-workflow.md`、`database-postgres.md`、`frontend-react.md`、`tech-stack.md`、`ai-dev-standard/templates/PROJECT_PROFILE.md`、`ai-dev-standard/templates/project-AGENTS.md` | 仓库检查脚本和 Python 语法通过；Markdown 链接、围栏、尾随空白、API/迁移/配置/日志/Commit 关键规则一致性检查通过 |
 | CR-011 | 2026-12-11 | v0.11.0 | 打包为可移植 Agent Skill，增加跨工具安装和新项目初始化脚本 | `README.md`、`PROGRESS.md`、`DECISIONS.md`、`.repo-allowlist`、`.gitignore`、`SKILL.md`、`VERSION`、`agents/openai.yaml`、`scripts/skill_deploy.py`、`scripts/init_project.py`、`ai-dev-standard/templates/PROJECT_README.md`、`PROJECT_PROGRESS.md`、`project-repo-allowlist`、`ai-dev-standard/rules/AGENTS.md` | Skill validator、Python 语法、仓库检查、临时 HOME 安装、覆盖备份、Type B 项目初始化、当前用户双目录安装、GitHub 私有仓库、`v0.11.0` tag 与 Release 通过 |
-| CR-012 | 2026-12-11 | v0.11.1 | 修复新会话 Skill 发现并增加面向 Agent 的一句话安装协议 | `README.md`、`PROGRESS.md`、`DECISIONS.md`、`.repo-allowlist`、`VERSION`、`SKILL.md`、`INSTALL_FOR_AGENTS.md`、`scripts/skill_deploy.py`、`scripts/check_repository.py`、`ai-dev-standard/templates/project-repo-allowlist` | 四路径临时 HOME 安装、doctor、Type A/B 项目初始化、项目目录白名单、Skill validator 和全新 Codex CLI 会话发现（返回 YES）通过 |
+| CR-012 | 2026-12-11 | v0.11.1 | 修复新会话 Skill 发现并增加面向 Agent 的一句话安装协议 | `README.md`、`PROGRESS.md`、`DECISIONS.md`、`.repo-allowlist`、`VERSION`、`SKILL.md`、`INSTALL_FOR_AGENTS.md`、`scripts/skill_deploy.py`、`scripts/check_repository.py`、`ai-dev-standard/templates/project-repo-allowlist` | 四路径临时 HOME 安装、doctor、Type A/B 项目初始化、项目目录白名单、Skill validator、全新 Codex CLI 会话发现、公开仓库匿名读取和 `$skill-installer` 安装 `v0.11.1` 通过 |
 
 ## 下一步
 
