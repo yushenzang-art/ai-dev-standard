@@ -1,6 +1,6 @@
 # React 前端规范
 
-> 版本：`v0.1`
+> 版本：`v0.2`
 > 默认路线：React + TypeScript + Vite + Tailwind CSS + shadcn/ui
 > 适用范围：A 类服务器 Web 与 B 类 Tauri 本地应用前端
 
@@ -16,6 +16,8 @@
 | 样式 | Tailwind CSS |
 | 组件 | shadcn/ui |
 | 图标 | lucide-react |
+| 格式化与 lint | Biome |
+| 未使用文件/导出/依赖 | Knip |
 | 路由 | React Router，多页面时使用 |
 | 服务端状态 | TanStack Query，需要时使用 |
 | 表单 | React Hook Form + Zod，需要时使用 |
@@ -118,13 +120,14 @@ Tailwind 会移除未使用工具类，shadcn/ui 源码会随实际导入进入�
 前端至少执行：
 
 1. TypeScript 类型检查。
-2. ESLint 或等价静态检查。
-3. 单元或组件测试。
-4. 生产构建。
-5. 首屏和核心路径 Playwright 测试。
-6. 构建产物体积报告。
-7. 键盘导航和基本可访问性检查。
-8. 目标 Ubuntu 浏览器或 Tauri WebView 冒烟测试。
+2. `biome check .`。
+3. `knip`。
+4. 单元或组件测试。
+5. 生产构建。
+6. 首屏和核心路径 Playwright 测试。
+7. 构建产物体积报告。
+8. 键盘导航和基本可访问性检查。
+9. 目标 Ubuntu 浏览器或 Tauri WebView 冒烟测试。
 
 涉及性能目标时，记录变化前后的 LCP、INP、初始 JS/CSS、图片字节和内存占用。
 

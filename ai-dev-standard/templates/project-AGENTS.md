@@ -47,6 +47,26 @@
 - 安装范围：用户级 / 系统级 / 不适用
 - 不得跨过的模块边界：待填写
 
+## 架构防腐
+
+- 手工生产源码文件不得超过 300 行。
+- 单个函数、方法或 React 组件不得超过 60 个非空非注释行。
+- generated、migrations、vendor、fixtures、snapshots 等豁免范围：待填写。
+- 业务代码按 feature 组织，跨 feature 只能通过公开 API。
+- shared 只放至少两个业务域稳定复用的代码。
+- 新建工具、类型或组件前必须先搜索现有实现。
+- 架构采用或被拒绝的方案记录在 `DECISIONS.md`。
+- 高影响架构变化另建 `docs/adr/`。
+
+## 机器保洁
+
+- 根目录只允许 `.repo-allowlist` 中的文件和目录。
+- 临时脚本、调试数据和输出只能放在 `.scratch/`。
+- 仓库检查：`python scripts/check_repository.py`
+- 前端：`biome check .`、`tsc --noEmit`、`knip`。
+- Rust：`cargo fmt`、`cargo clippy`、`cargo machete`、`cargo audit`、`cargo deny`。
+- 每个阶段性功能完成后创建独立 `chore/cleanup-*` 分支执行 Cleanup Pass。
+
 ## Rust 安全边界
 
 - 普通 crate 默认使用 `#![forbid(unsafe_code)]`。
@@ -69,8 +89,11 @@ Rust 依赖审计：cargo audit
 Rust 依赖策略：cargo deny check
 Rust 构建：cargo build --release --locked
 Unsafe 专项：cargo miri test（适用时）
+Rust 无用依赖：cargo machete
 前端类型检查：待填写
+前端格式与 lint：biome check .
 前端静态检查：待填写
+前端死代码与依赖：knip
 前端测试：待填写
 前端构建：待填写
 前端体积检查：待填写
@@ -121,6 +144,8 @@ Git 差异统计：git diff --stat
 - 禁止在生产环境手工修改 schema 替代版本化迁移。
 - 禁止使用 `transition-all`、负字距、未经子集化的完整中文字体包或装饰性大型位图背景。
 - 禁止未经测量声称样式“零运行时成本”或前端“性能最优”。
+- 禁止在根目录创建临时脚本、调试数据或一次性输出。
+- 禁止通过删除 lint 规则、Knip 配置或测试来绕过保洁检查。
 
 ## 项目特有规则
 

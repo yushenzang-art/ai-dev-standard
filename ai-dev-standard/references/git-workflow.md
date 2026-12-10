@@ -201,6 +201,7 @@ git worktree add .worktrees/<topic> -b feat/<topic>
 - 根目录和子目录 `AGENTS.md`。
 - 项目任务规格和验收标准。
 - `docs/adr/` 中的架构决策。
+- 根目录 `DECISIONS.md` 中的采用/放弃方案。
 - `PROGRESS.md` 或项目变更记录。
 - hooks、CI、部署脚本和数据库迁移。
 
@@ -210,6 +211,8 @@ git worktree add .worktrees/<topic> -b feat/<topic>
 2. 如果能够自动检查，同步增加 CI/hook。
 3. 更新进度或变更记录。
 4. 单独提交规范变化，便于回溯。
+
+阶段功能完成后，使用独立 `chore/cleanup-*` 分支执行 Cleanup Pass。清理提交不得夹带新功能或业务行为变化。
 
 ## 10. 版本与发布
 

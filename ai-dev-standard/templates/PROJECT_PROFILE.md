@@ -1,7 +1,7 @@
 # 项目画像
 
 > 项目状态：草稿
-> 画像版本：`v0.8`
+> 画像版本：`v0.9`
 > 最后更新：`YYYY-MM-DD`
 > 负责人：`待填写`
 
@@ -53,6 +53,25 @@ B 类当前仅指纯本地应用，不包含自建服务器联动。若需要本
 | 初始 JavaScript 预算 | 待填写 |
 | 字体预算 | 待填写 |
 | 图片预算 | 待填写 |
+
+### 架构防腐与机器保洁
+
+| 字段 | 内容 |
+|---|---|
+| 前端源码根目录 | 待填写 |
+| Rust 源码根目录 | 待填写 |
+| feature 目录规则 | 默认按业务域，待填写具体目录 |
+| shared 目录规则 | 待填写 |
+| 文件体积上限 | 300 行 |
+| 函数/组件体积上限 | 60 个非空非注释行 |
+| 体积豁免范围 | generated / migrations / vendor / fixtures / snapshots / 其他 |
+| 根目录白名单 | `.repo-allowlist` |
+| 临时文件目录 | `.scratch/` |
+| 决策日志 | `DECISIONS.md` |
+| 前端保洁 | Biome / TypeScript / Knip / Vitest / Playwright |
+| Rust 保洁 | Clippy / cargo-machete / cargo audit / cargo deny |
+| 仓库检查命令 | `python scripts/check_repository.py` |
+| Cleanup Pass 触发点 | 每个阶段性功能完成后 |
 
 Rust 安全边界：
 
@@ -289,6 +308,8 @@ B 类型卸载步骤：
 - [ ] PostgreSQL/SQLite、SQLx 编译期查询、离线元数据和迁移命令已记录。
 - [ ] 事务、数据库角色、约束和集成测试已定义。
 - [ ] React 构建产物、样式体积和字体/图片预算已记录。
+- [ ] 文件/函数体积红线、feature 边界和 shared 规则已记录。
+- [ ] 根目录白名单、决策日志和保洁工具已配置。
 - [ ] unsafe 边界和安全测试已记录。
 - [ ] Anneal 的启用状态、范围和限制已记录。
 - [ ] 生产或目标 Ubuntu 版本和架构已确认。

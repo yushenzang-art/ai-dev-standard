@@ -1,0 +1,10 @@
+.gitattributes
+.gitignore
+.repo-allowlist
+DECISIONS.md
+PROGRESS.md
+README.md
+ai-dev-standard
+scripts
+.scratch
+.worktrees

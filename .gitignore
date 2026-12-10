@@ -21,6 +21,11 @@ test-results/
 .vite/
 *.tsbuildinfo
 
+# Python helper scripts
+__pycache__/
+*.py[cod]
+.venv/
+
 # Local databases and runtime state
 *.db
 *.db-journal
@@ -37,6 +42,15 @@ logs/
 tmp/
 temp/
 *.tmp
+.scratch/
+
+# Local archives and exports
+*.rar
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.tgz
 
 # Local worktrees
 .worktrees/

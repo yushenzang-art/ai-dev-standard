@@ -1,6 +1,6 @@
 # 技术选型参考
 
-> 版本：`v0.4`
+> 版本：`v0.5`
 > 状态：Rust 后端、React 前端和 SQLx 强类型数据层已确认；具体部署与运维参数仍需按项目确认。
 
 ## 1. 选型原则
@@ -65,6 +65,7 @@ Rust 用于换取更严格的类型约束、内存安全、并发安全和可预
 - 表单使用 React Hook Form + Zod。
 - 图标使用 lucide-react。
 - 测试使用 Vitest、React Testing Library 和 Playwright。
+- 格式和 lint 使用 Biome，死代码与无用依赖使用 Knip。
 - B 类本地 GUI 使用 Tauri + Rust + React。
 
 shadcn/ui 组件源码进入项目仓库，必须统一维护和审查，不能把复制后的组件当成不可修改的黑盒，也不能在多个页面重复复制相同组件。
@@ -120,6 +121,8 @@ MySQL/MariaDB 只用于维护既有系统或托管平台强制要求，不作为
 | API 文档 | OpenAPI + `utoipa`/`aide` | 内部 RPC 可评估 gRPC/Connect |
 | 日志与追踪 | `tracing` + `tracing-subscriber` | 统一接入 OpenTelemetry 时从其标准 |
 | 安全测试 | Miri、Proptest、cargo-fuzz | 按 unsafe 和并发风险启用 |
+| 未使用依赖 | `cargo machete` | 生成或平台专用依赖需显式说明 |
+| 架构防腐 | Clippy `too_many_lines` + 仓库检查脚本 | 按项目调整但不得关闭 |
 
 具体框架和库必须记录在项目画像中，不能只存在于 AI 对话里。
 

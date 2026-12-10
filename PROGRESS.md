@@ -1,8 +1,8 @@
 # 进度同步
 
 > 最后更新：`2026-12-11`
-> 当前版本：`v0.8-draft`
-> 当前里程碑：`M6 Web 开工门禁`
+> 当前版本：`v0.9-draft`
+> 当前里程碑：`M7 架构防腐与机器保洁`
 > Git 分支：`main`
 > 基线提交：`26a9af6`
 
@@ -14,6 +14,8 @@
 | 项目类型分类 | 已完成 | 已区分“服务器 Web”和“纯本地应用” |
 | 项目开工信息模型 | 已完成 | 第一版 `PROJECT_PROFILE.md` 已建立 |
 | Web 开工门禁 | 已完成初稿 | 业务编码前要求明确仓库、Ubuntu 验证 VM、构建验收路径和生产环境状态 |
+| 架构防腐红线 | 已完成初稿 | 文件 300 行、函数/组件 60 行、feature 边界、shared 规则和决策日志 |
+| 机器强制保洁 | 已完成初稿 | 根目录白名单、`.scratch/`、仓库检查脚本、Biome、Knip、Clippy 和 cargo-machete |
 | 环境与打包门禁 | 已完成初稿 | 要求声明生产、验证、构建环境和打包产物 |
 | 部署、安装与回滚门禁 | 已完成初稿 | 明确构建与部署/安装分离，并要求回滚方案 |
 | 项目级规则模板 | 已完成 | 已提供项目 `AGENTS.md` 模板 |
@@ -48,6 +50,8 @@
 | D-010 | 服务器 Web 默认 PostgreSQL + SQLx 编译期检查；本地应用默认 SQLite + SQLx | 已确认 |
 | D-011 | 使用短分支和任务分支 WIP 检查点，经验证后 squash 进入始终保持可发布的 `main` | 已确认 |
 | D-012 | Web 项目编码前必须确定仓库和 Ubuntu 验证 VM；生产环境可标记未确定但禁止部署 | 已确认 |
+| D-013 | 手工生产源码默认不超过 300 行，函数/组件不超过 60 行，并按业务 feature 隔离 | 已确认 |
+| D-014 | 根目录使用白名单，临时文件进入 `.scratch/`，死代码和无效依赖由机器检查 | 已确认 |
 
 ## 待确定事项
 
@@ -62,6 +66,7 @@
 | O-007 | Tauri + React 在目标 Ubuntu 上的 WebKitGTK、安装包和资源占用 | 本地 GUI 交付 | 用第一个本地应用验证 |
 | O-008 | 是否在小型无关卡或 unsafe 边界试点 Anneal | 形式化验证范围 | 等出现合适模块后再评估 |
 | O-009 | 自动检查点提交、Git hooks 和远程分支保护 | 日常 AI 开发流程 | 在首个应用仓库中启用并验证 |
+| O-010 | Biome、Knip、Clippy 阈值和模块边界检查的具体配置 | 架构与保洁自动门禁 | 在首个应用仓库中落地并验证 |
 
 ## 修改记录
 
@@ -75,17 +80,19 @@
 | CR-006 | 2026-12-11 | v0.6-draft | 固定 PostgreSQL + SQLx 强类型数据层并加入编译期、离线和迁移门禁 | `README.md`、`PROGRESS.md`、`ai-dev-standard/rules/AGENTS.md`、`ai-dev-standard/references/tech-stack.md`、`ai-dev-standard/references/database-postgres.md`、`ai-dev-standard/templates/PROJECT_PROFILE.md`、`ai-dev-standard/templates/project-AGENTS.md` | 内部链接和代码围栏有效；SQLx 编译期、离线、迁移、本地 SQLite 边界及模板字段一致性检查通过；全局规则 198 行、10.7 KB |
 | CR-007 | 2026-12-11 | v0.7-draft | 建立 AI 项目 Git 高频检查点、短分支、diff 审查和发布版本规范 | `README.md`、`PROGRESS.md`、`ai-dev-standard/rules/AGENTS.md`、`ai-dev-standard/references/git-workflow.md`、`ai-dev-standard/templates/PROJECT_PROFILE.md`、`ai-dev-standard/templates/project-AGENTS.md`、`.gitignore`、`.gitattributes` | 文档、忽略规则和密钥扫描通过；基线提交 `26a9af6` 已建立 |
 | CR-008 | 2026-12-11 | v0.8-draft | 增加 Web 项目仓库、Ubuntu 验证 VM 和生产环境开工门禁 | `README.md`、`PROGRESS.md`、`.gitignore`、`ai-dev-standard/rules/AGENTS.md`、`ai-dev-standard/references/git-workflow.md`、`ai-dev-standard/references/web-project-kickoff.md`、`ai-dev-standard/templates/PROJECT_PROFILE.md`、`ai-dev-standard/templates/project-AGENTS.md` | 文档链接与代码围栏有效；仓库、VM、生产环境门禁一致性检查通过；密钥扫描无命中 |
+| CR-009 | 2026-12-11 | v0.9-draft | 增加架构防腐红线、决策日志、根目录白名单和机器保洁工具链 | `README.md`、`PROGRESS.md`、`DECISIONS.md`、`.repo-allowlist`、`.gitignore`、`scripts/check_repository.py`、`ai-dev-standard/rules/AGENTS.md`、`ai-dev-standard/references/architecture-guardrails.md`、`ai-dev-standard/references/cleanliness.md`、`ai-dev-standard/references/frontend-react.md`、`ai-dev-standard/references/git-workflow.md`、`ai-dev-standard/references/tech-stack.md`、`ai-dev-standard/templates/DECISIONS.md`、`ai-dev-standard/templates/PROJECT_PROFILE.md`、`ai-dev-standard/templates/project-AGENTS.md` | 仓库检查脚本和 Python 语法通过；Markdown 链接、围栏、尾随空白、根目录白名单和密钥扫描通过 |
 
 ## 下一步
 
 1. 用一个真实的 A 类或 B 类项目完成 `PROJECT_PROFILE.md`。
 2. 对首个 Web 项目创建远程仓库并登记最终 URL。
 3. 创建干净 Ubuntu 验证 VM，记录快照并执行一次恢复验证。
-4. 根据首个应用项目确定 Rust workspace、React 页面结构、PostgreSQL/SQLite 和产物格式。
-5. 建立 Rust、React、SQLite/PostgreSQL 和 SQLx 的完整 CI 门禁。
-6. 补充首个 React Web 或 Tauri 本地应用专项规则。
-7. 实际执行一次本地打包和 Ubuntu 验证。
-8. 确认全局规则内容后，再同步到 Codex、dsh 和 Claude Code。
+4. 根据首个应用项目确定 Rust workspace、React feature 目录、shared 边界和产物格式。
+5. 配置 Biome、Knip、Clippy 阈值、cargo-machete 和仓库检查脚本。
+6. 建立 Rust、React、SQLite/PostgreSQL 和 SQLx 的完整 CI 门禁。
+7. 补充首个 React Web 或 Tauri 本地应用专项规则。
+8. 实际执行一次本地打包和 Ubuntu 验证。
+9. 确认全局规则内容后，再同步到 Codex、dsh 和 Claude Code。
 
 ## 同步约定
 
