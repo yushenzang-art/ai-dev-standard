@@ -1,6 +1,6 @@
 # AI 开发规范
 
-> 版本：`v0.11.0`
+> 版本：`v0.11.1`
 > 更新时间：`2026-12-11`
 > 当前阶段：可移植 Agent Skill 与跨工具部署
 
@@ -114,9 +114,31 @@ python scripts/skill_deploy.py doctor
 
 | 工具 | 用户级 | 项目级 |
 |---|---|---|
-| Codex | `~/.agents/skills/ai-dev-standard` | `.agents/skills/ai-dev-standard` |
-| DeepSeek Harness | `~/.agents/skills/ai-dev-standard` | `.agents/skills/ai-dev-standard` |
+| Codex | `~/.agents/skills/ai-dev-standard` 和 `~/.codex/skills/ai-dev-standard` | `.agents/skills/ai-dev-standard` |
+| DeepSeek Harness | `~/.agents/skills/ai-dev-standard` 和 `~/.dsh/skills/ai-dev-standard` | `.agents/skills` 和 `.dsh/skills` |
 | Claude Code | `~/.claude/skills/ai-dev-standard` | `.claude/skills/ai-dev-standard` |
+
+### 一句话让 Agent 安装
+
+把下面整段发给 Codex、DeepSeek Harness 或 Claude Code：
+
+```text
+请安装这个 Agent Skill：
+https://github.com/yushenzang-art/ai-dev-standard
+
+克隆仓库后严格阅读并执行根目录的 INSTALL_FOR_AGENTS.md。
+安装到 Codex、DeepSeek Harness 和 Claude Code 的用户级 Skill 目录，
+运行 doctor 验证，并报告安装路径和版本。不要修改当前项目，不要上传任何文件或凭据。
+```
+
+Agent 应执行的安全流程：
+
+1. 克隆仓库到临时目录或用户缓存目录。
+2. 检查 `SKILL.md` 和安装脚本。
+3. 执行 `skill_deploy.py install` 和 `doctor`。
+4. 报告路径、版本和是否需要重启。
+
+不建议使用 `curl | sh`、`irm | iex` 等直接执行远程脚本的方式。
 
 ## 项目启动顺序
 
@@ -218,7 +240,7 @@ python scripts/skill_deploy.py doctor
 
 ## 当前边界
 
-`v0.11.0` 已建立 Web 开工门禁、Rust/React/SQLx 技术基线、AI Git、架构防腐、机器保洁、六套工程约定和跨工具 Skill 部署。以下内容尚未形成具体规范：
+`v0.11.1` 已建立 Web 开工门禁、Rust/React/SQLx 技术基线、AI Git、架构防腐、机器保洁、六套工程约定和跨工具 Skill 部署。以下内容尚未形成具体规范：
 
 - Rust 项目的具体 workspace、错误处理、日志和测试目录规则。
 - React 状态管理、鉴权页面和复杂表单的项目级模式。

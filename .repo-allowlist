@@ -2,6 +2,7 @@
 .gitignore
 .repo-allowlist
 DECISIONS.md
+INSTALL_FOR_AGENTS.md
 PROGRESS.md
 README.md
 SKILL.md

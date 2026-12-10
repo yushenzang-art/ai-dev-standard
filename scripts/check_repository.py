@@ -19,7 +19,7 @@ REQUIRED_ROOT_FILES = (
     "PROGRESS.md",
     "README.md",
 )
-SKILL_ROOT_FILES = ("SKILL.md", "VERSION", "agents")
+SKILL_ROOT_FILES = ("SKILL.md", "VERSION", "INSTALL_FOR_AGENTS.md", "agents")
 SOURCE_SUFFIXES = {".rs", ".ts", ".tsx", ".js", ".jsx", ".py", ".go"}
 TEXT_SUFFIXES = SOURCE_SUFFIXES | {".md", ".toml", ".yaml", ".yml", ".json", ".sql"}
 TEXT_FILENAMES = {".gitattributes", ".gitignore", ".repo-allowlist"}

@@ -30,6 +30,7 @@
 | 2026-12-11 | Commit 保留 `test/build/ci/perf/revert` 等语义类型 | 避免把所有变更挤进 chore | 只保留 feat/fix/refactor/style/docs/chore | 项目采用 Git 平台强制的另一套规范 |
 | 2026-12-11 | 规范仓库同时打包为单一 `ai-dev-standard` Agent Skill | Codex 与 dsh 共用 `.agents/skills`，Claude 使用 `.claude/skills` | 为每个工具维护不同正文 | Agent Skills 标准或加载路径发生变化 |
 | 2026-12-11 | 新项目通过 `init_project.py` 部署规则和项目级 Skill | 避免手工复制不完整、版本漂移 | 手工复制模板 | 项目初始化需求明显分化 |
+| 2026-12-11 | 用户级安装同时写入 `.agents`、`.codex`、`.dsh` 和 `.claude` 兼容路径 | 解决不同版本和新会话的 Skill 发现差异 | 只写单一 `.agents/skills` | 各工具官方路径稳定且无需兼容层 |
 
 ## 新增要求
 

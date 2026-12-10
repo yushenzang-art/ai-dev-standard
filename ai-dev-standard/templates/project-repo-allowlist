@@ -1,5 +1,6 @@
 .agents
 .claude
+.dsh
 .gitattributes
 .gitignore
 .repo-allowlist

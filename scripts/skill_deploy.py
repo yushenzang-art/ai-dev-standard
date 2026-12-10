@@ -48,16 +48,24 @@ def install_targets(
 ) -> list[Path]:
     if scope == "user":
         agents_target = home / ".agents" / "skills" / SKILL_NAME
+        codex_target = home / ".codex" / "skills" / SKILL_NAME
+        dsh_target = home / ".dsh" / "skills" / SKILL_NAME
         claude_target = home / ".claude" / "skills" / SKILL_NAME
     else:
         if project_root is None:
             raise ValueError("--project-root is required for project scope")
         project_root = project_root.resolve()
         agents_target = project_root / ".agents" / "skills" / SKILL_NAME
+        codex_target = agents_target
+        dsh_target = project_root / ".dsh" / "skills" / SKILL_NAME
         claude_target = project_root / ".claude" / "skills" / SKILL_NAME
 
     targets = []
-    if tool in {"all", "codex", "dsh"}:
+    if tool in {"all", "codex"}:
+        targets.append(agents_target)
+        targets.append(codex_target)
+    if tool in {"all", "dsh"}:
+        targets.append(dsh_target)
         targets.append(agents_target)
     if tool in {"all", "claude"}:
         targets.append(claude_target)
