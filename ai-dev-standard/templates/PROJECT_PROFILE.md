@@ -1,7 +1,7 @@
 # 项目画像
 
 > 项目状态：草稿
-> 画像版本：`v0.9`
+> 画像版本：`v0.10`
 > 最后更新：`YYYY-MM-DD`
 > 负责人：`待填写`
 
@@ -72,6 +72,22 @@ B 类当前仅指纯本地应用，不包含自建服务器联动。若需要本
 | Rust 保洁 | Clippy / cargo-machete / cargo audit / cargo deny |
 | 仓库检查命令 | `python scripts/check_repository.py` |
 | Cleanup Pass 触发点 | 每个阶段性功能完成后 |
+
+### 工程级约定
+
+| 字段 | 内容 |
+|---|---|
+| 命名规范 | 默认规范 / 项目例外 |
+| API 契约文件 | `openapi.yaml` / 其他 |
+| 成功响应结构 | `{ data, meta? }` |
+| 错误格式 | RFC 9457 `application/problem+json` |
+| 迁移工具与目录 | SQLx migrations；待填写 |
+| 配置模块 | 待填写 |
+| `.env.example` | 待填写 |
+| 日志库 | Rust `tracing` |
+| 日志输出 | production JSON / development pretty |
+| 审计日志存储 | 待填写 |
+| Commit 规范 | Conventional Commits |
 
 Rust 安全边界：
 
@@ -310,6 +326,7 @@ B 类型卸载步骤：
 - [ ] React 构建产物、样式体积和字体/图片预算已记录。
 - [ ] 文件/函数体积红线、feature 边界和 shared 规则已记录。
 - [ ] 根目录白名单、决策日志和保洁工具已配置。
+- [ ] 命名、API、迁移、配置、日志和 Commit 规范已确认。
 - [ ] unsafe 边界和安全测试已记录。
 - [ ] Anneal 的启用状态、范围和限制已记录。
 - [ ] 生产或目标 Ubuntu 版本和架构已确认。

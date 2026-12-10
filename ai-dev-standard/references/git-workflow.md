@@ -91,10 +91,31 @@ wip(<scope>): checkpoint before auth refactor
 feat(auth): add session refresh
 fix(api): reject expired tokens
 refactor(db): isolate transaction boundary
+perf(query): reduce dashboard latency
 test(auth): cover concurrent refresh
 docs(ai): clarify checkpoint policy
+style(ui): align form spacing
+build(rust): pin release profile
+ci(deps): add cargo-deny check
 chore(repo): update toolchain
+revert(api): restore previous pagination contract
 ```
+
+允许的正式类型：
+
+- `feat`：新功能。
+- `fix`：修复缺陷。
+- `refactor`：不改变行为的重构。
+- `perf`：性能优化。
+- `test`：测试变更。
+- `docs`：文档和规范。
+- `style`：纯格式或样式调整。
+- `build`：构建系统、依赖和产物。
+- `ci`：CI 和自动检查。
+- `chore`：不属于以上类型的维护。
+- `revert`：撤销既有提交。
+
+`main` 提交的 scope 应简短、使用 kebab-case，并表达功能域，例如 `auth`、`db`、`ui`、`repo`。描述优先使用一致的英文祈使句。
 
 ## 4. 提交内容
 

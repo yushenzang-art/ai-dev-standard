@@ -67,6 +67,18 @@
 - Rust：`cargo fmt`、`cargo clippy`、`cargo machete`、`cargo audit`、`cargo deny`。
 - 每个阶段性功能完成后创建独立 `chore/cleanup-*` 分支执行 Cleanup Pass。
 
+## 工程约定
+
+- 命名遵循 `ai-dev-standard/references/naming-conventions.md`。
+- API 成功响应使用 `{ data, meta? }`；错误使用 RFC 9457。
+- OpenAPI 是接口事实来源，前后端类型从契约生成。
+- 已共享或已部署迁移禁止修改，只能新增迁移。
+- 配置只在启动边界集中读取和校验。
+- 新增配置必须同步 `.env.example`。
+- Rust 服务使用 `tracing` JSON，禁止 `dbg!` 和生产调试打印。
+- 日志禁止记录密钥、Token、Cookie、完整请求体和连接串。
+- `main` 使用 Conventional Commits，保留 `test/build/ci/perf/revert`。
+
 ## Rust 安全边界
 
 - 普通 crate 默认使用 `#![forbid(unsafe_code)]`。

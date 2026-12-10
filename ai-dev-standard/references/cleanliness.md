@@ -44,6 +44,8 @@ python scripts/check_repository.py
 - 根目录是否符合允许列表。
 - 必需文件是否存在。
 - 手工源码是否超过 300 行。
+- 是否存在只差大小写的路径冲突。
+- 是否存在 Rust `dbg!` 或生产前端 `console.log`。
 - Markdown 代码围栏是否成对。
 - Markdown 本地链接是否有效。
 - 文本文件是否包含行尾空白。

@@ -1,6 +1,6 @@
 # React 前端规范
 
-> 版本：`v0.2`
+> 版本：`v0.3`
 > 默认路线：React + TypeScript + Vite + Tailwind CSS + shadcn/ui
 > 适用范围：A 类服务器 Web 与 B 类 Tauri 本地应用前端
 
@@ -114,6 +114,7 @@ Tailwind 会移除未使用工具类，shadcn/ui 源码会随实际导入进入�
 - Tailwind 大量重复类应抽取为组件 variants，避免页面成为不可维护的 class 字符串。
 - 不使用来源不明的整页后台模板直接覆盖现有设计系统。
 - 页面不能依赖运行时 CDN 动态注入核心样式或组件。
+- API 客户端必须使用 OpenAPI 生成类型，并按[API 契约](api-contract.md)统一处理错误。
 
 ## 6. 验证门禁
 

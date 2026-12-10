@@ -1,8 +1,8 @@
 # 进度同步
 
 > 最后更新：`2026-12-11`
-> 当前版本：`v0.9-draft`
-> 当前里程碑：`M7 架构防腐与机器保洁`
+> 当前版本：`v0.10-draft`
+> 当前里程碑：`M8 工程级开发约定`
 > Git 分支：`main`
 > 基线提交：`26a9af6`
 
@@ -16,6 +16,12 @@
 | Web 开工门禁 | 已完成初稿 | 业务编码前要求明确仓库、Ubuntu 验证 VM、构建验收路径和生产环境状态 |
 | 架构防腐红线 | 已完成初稿 | 文件 300 行、函数/组件 60 行、feature 边界、shared 规则和决策日志 |
 | 机器强制保洁 | 已完成初稿 | 根目录白名单、`.scratch/`、仓库检查脚本、Biome、Knip、Clippy 和 cargo-machete |
+| 统一命名规范 | 已完成初稿 | 已统一 React、Rust、数据库、REST、JSON 和环境变量命名 |
+| API 与错误契约 | 已完成初稿 | 成功响应统一 `data/meta`，错误统一 RFC 9457 Problem Details |
+| 数据库迁移规范 | 已完成初稿 | 已定义迁移不可变、基础字段、回填、发布安全和 SQLite 迁移 |
+| 配置与启动校验 | 已完成初稿 | 已定义集中配置、Fail-Fast、环境隔离和 `.env.example` |
+| 日志与调试规范 | 已完成初稿 | 已定义 `tracing` JSON、日志级别、审计日志和敏感信息红线 |
+| Commit 类型规范 | 已完成初稿 | 保留 feat/fix/refactor/perf/test/docs/style/build/ci/chore/revert |
 | 环境与打包门禁 | 已完成初稿 | 要求声明生产、验证、构建环境和打包产物 |
 | 部署、安装与回滚门禁 | 已完成初稿 | 明确构建与部署/安装分离，并要求回滚方案 |
 | 项目级规则模板 | 已完成 | 已提供项目 `AGENTS.md` 模板 |
@@ -52,6 +58,12 @@
 | D-012 | Web 项目编码前必须确定仓库和 Ubuntu 验证 VM；生产环境可标记未确定但禁止部署 | 已确认 |
 | D-013 | 手工生产源码默认不超过 300 行，函数/组件不超过 60 行，并按业务 feature 隔离 | 已确认 |
 | D-014 | 根目录使用白名单，临时文件进入 `.scratch/`，死代码和无效依赖由机器检查 | 已确认 |
+| D-015 | React 文件/目录使用 kebab-case，组件导出 PascalCase；数据库/Rust 使用 snake_case | 已确认 |
+| D-016 | API 成功使用 `data/meta`，错误使用 RFC 9457 Problem Details | 已确认 |
+| D-017 | 已共享或已部署迁移不可修改，只能新增迁移 | 已确认 |
+| D-018 | 配置仅在启动边界集中读取、校验和脱敏 | 已确认 |
+| D-019 | Rust 服务使用 `tracing` 结构化日志，审计日志与普通日志分离 | 已确认 |
+| D-020 | Conventional Commits 保留 test/build/ci/perf/revert 等语义类型 | 已确认 |
 
 ## 待确定事项
 
@@ -67,6 +79,8 @@
 | O-008 | 是否在小型无关卡或 unsafe 边界试点 Anneal | 形式化验证范围 | 等出现合适模块后再评估 |
 | O-009 | 自动检查点提交、Git hooks 和远程分支保护 | 日常 AI 开发流程 | 在首个应用仓库中启用并验证 |
 | O-010 | Biome、Knip、Clippy 阈值和模块边界检查的具体配置 | 架构与保洁自动门禁 | 在首个应用仓库中落地并验证 |
+| O-011 | OpenAPI 生成、Problem Details 中间件和前端错误映射 | API 契约一致性 | 在首个 Web 项目中实现 |
+| O-012 | 配置校验、日志字段和 Commitlint 的具体实现 | 配置/日志/提交门禁 | 在首个应用仓库中验证 |
 
 ## 修改记录
 
@@ -81,6 +95,7 @@
 | CR-007 | 2026-12-11 | v0.7-draft | 建立 AI 项目 Git 高频检查点、短分支、diff 审查和发布版本规范 | `README.md`、`PROGRESS.md`、`ai-dev-standard/rules/AGENTS.md`、`ai-dev-standard/references/git-workflow.md`、`ai-dev-standard/templates/PROJECT_PROFILE.md`、`ai-dev-standard/templates/project-AGENTS.md`、`.gitignore`、`.gitattributes` | 文档、忽略规则和密钥扫描通过；基线提交 `26a9af6` 已建立 |
 | CR-008 | 2026-12-11 | v0.8-draft | 增加 Web 项目仓库、Ubuntu 验证 VM 和生产环境开工门禁 | `README.md`、`PROGRESS.md`、`.gitignore`、`ai-dev-standard/rules/AGENTS.md`、`ai-dev-standard/references/git-workflow.md`、`ai-dev-standard/references/web-project-kickoff.md`、`ai-dev-standard/templates/PROJECT_PROFILE.md`、`ai-dev-standard/templates/project-AGENTS.md` | 文档链接与代码围栏有效；仓库、VM、生产环境门禁一致性检查通过；密钥扫描无命中 |
 | CR-009 | 2026-12-11 | v0.9-draft | 增加架构防腐红线、决策日志、根目录白名单和机器保洁工具链 | `README.md`、`PROGRESS.md`、`DECISIONS.md`、`.repo-allowlist`、`.gitignore`、`scripts/check_repository.py`、`ai-dev-standard/rules/AGENTS.md`、`ai-dev-standard/references/architecture-guardrails.md`、`ai-dev-standard/references/cleanliness.md`、`ai-dev-standard/references/frontend-react.md`、`ai-dev-standard/references/git-workflow.md`、`ai-dev-standard/references/tech-stack.md`、`ai-dev-standard/templates/DECISIONS.md`、`ai-dev-standard/templates/PROJECT_PROFILE.md`、`ai-dev-standard/templates/project-AGENTS.md` | 仓库检查脚本和 Python 语法通过；Markdown 链接、围栏、尾随空白、根目录白名单和密钥扫描通过 |
+| CR-010 | 2026-12-11 | v0.10-draft | 增加命名、API、迁移、配置、日志和 Commit 六套工程约定 | `README.md`、`PROGRESS.md`、`DECISIONS.md`、`ai-dev-standard/rules/AGENTS.md`、`ai-dev-standard/references/naming-conventions.md`、`api-contract.md`、`migration-conventions.md`、`configuration.md`、`logging.md`、`git-workflow.md`、`database-postgres.md`、`frontend-react.md`、`tech-stack.md`、`ai-dev-standard/templates/PROJECT_PROFILE.md`、`ai-dev-standard/templates/project-AGENTS.md` | 仓库检查脚本和 Python 语法通过；Markdown 链接、围栏、尾随空白、API/迁移/配置/日志/Commit 关键规则一致性检查通过 |
 
 ## 下一步
 
@@ -88,11 +103,12 @@
 2. 对首个 Web 项目创建远程仓库并登记最终 URL。
 3. 创建干净 Ubuntu 验证 VM，记录快照并执行一次恢复验证。
 4. 根据首个应用项目确定 Rust workspace、React feature 目录、shared 边界和产物格式。
-5. 配置 Biome、Knip、Clippy 阈值、cargo-machete 和仓库检查脚本。
-6. 建立 Rust、React、SQLite/PostgreSQL 和 SQLx 的完整 CI 门禁。
-7. 补充首个 React Web 或 Tauri 本地应用专项规则。
-8. 实际执行一次本地打包和 Ubuntu 验证。
-9. 确认全局规则内容后，再同步到 Codex、dsh 和 Claude Code。
+5. 实现 OpenAPI、Problem Details、集中配置和 `tracing` 日志。
+6. 配置 Biome、Knip、Clippy 阈值、cargo-machete、Commitlint 和仓库检查脚本。
+7. 建立 Rust、React、SQLite/PostgreSQL 和 SQLx 的完整 CI 门禁。
+8. 补充首个 React Web 或 Tauri 本地应用专项规则。
+9. 实际执行一次本地打包和 Ubuntu 验证。
+10. 确认全局规则内容后，再同步到 Codex、dsh 和 Claude Code。
 
 ## 同步约定
 

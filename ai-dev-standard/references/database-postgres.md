@@ -1,6 +1,6 @@
 # PostgreSQL 与 SQLx 数据层规范
 
-> 版本：`v0.1`
+> 版本：`v0.2`
 > 默认范围：A 类服务器 Web 使用 PostgreSQL；B 类纯本地应用使用 SQLite。
 > 数据访问：两类项目默认统一使用 SQLx 强类型数据层。
 
@@ -81,6 +81,8 @@ cargo check --workspace --all-targets
 ```
 
 ## 5. 迁移规则
+
+迁移细则见[数据库迁移规范](migration-conventions.md)。
 
 - 所有 schema 变化必须通过版本化迁移完成。
 - 只使用一套迁移工具，默认 `sqlx-cli`。

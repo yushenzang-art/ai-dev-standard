@@ -1,8 +1,8 @@
 # AI 开发规范
 
-> 版本：`v0.9-draft`
+> 版本：`v0.10-draft`
 > 更新时间：`2026-12-11`
-> 当前阶段：Web 开工门禁、架构防腐与机器保洁
+> 当前阶段：工程约定、架构防腐与机器保洁
 
 这是一套面向 AI 辅助开发的人工总览与规范入口。它不直接执行检查，也不代替 CI、测试、沙箱或发布系统。
 
@@ -66,6 +66,24 @@ A 类服务器 Web 在开始业务编码前必须确定：
 
 规范见[架构防腐红线](ai-dev-standard/references/architecture-guardrails.md)和[机器强制保洁](ai-dev-standard/references/cleanliness.md)。
 
+## 工程约定
+
+- 文件、符号、数据库、API 和环境变量使用统一命名规范。
+- 成功 API 使用 `data/meta`，错误使用 RFC 9457 Problem Details。
+- 已共享或已部署的迁移不可修改，只能新增迁移。
+- 配置在启动边界集中读取、校验和脱敏。
+- Rust 服务使用 `tracing` 结构化日志，审计日志与普通日志分离。
+- Git 提交使用 Conventional Commits，并保留测试、构建、CI、性能和回退类型。
+
+详细规范：
+
+- [命名规范](ai-dev-standard/references/naming-conventions.md)
+- [API 契约与错误处理](ai-dev-standard/references/api-contract.md)
+- [数据库迁移规范](ai-dev-standard/references/migration-conventions.md)
+- [配置与启动校验](ai-dev-standard/references/configuration.md)
+- [日志与调试规范](ai-dev-standard/references/logging.md)
+- [Git 与版本管理](ai-dev-standard/references/git-workflow.md)
+
 ## 项目启动顺序
 
 1. 确认项目属于 A、B，还是需要明确记录的第三种类型。
@@ -94,10 +112,15 @@ A 类服务器 Web 在开始业务编码前必须确定：
     │   └── AGENTS.md
     ├── references
     │   ├── architecture-guardrails.md
+    │   ├── api-contract.md
     │   ├── cleanliness.md
+    │   ├── configuration.md
     │   ├── database-postgres.md
     │   ├── frontend-react.md
     │   ├── git-workflow.md
+    │   ├── logging.md
+    │   ├── migration-conventions.md
+    │   ├── naming-conventions.md
     │   ├── rust-safety.md
     │   ├── tech-stack.md
     │   └── web-project-kickoff.md
@@ -109,7 +132,12 @@ A 类服务器 Web 在开始业务编码前必须确定：
 
 - [第一版全局规则](ai-dev-standard/rules/AGENTS.md)：给 Codex、dsh 和 Claude Code 使用的权威规则源。
 - [架构防腐红线](ai-dev-standard/references/architecture-guardrails.md)：文件/函数体积、业务域边界、重复实现和决策日志。
+- [命名规范](ai-dev-standard/references/naming-conventions.md)：React、Rust、数据库、REST 和环境变量命名。
+- [API 契约](ai-dev-standard/references/api-contract.md)：统一成功结构、RFC 9457 错误、状态码和 OpenAPI。
 - [机器强制保洁](ai-dev-standard/references/cleanliness.md)：根目录白名单、死代码、无用依赖和 Cleanup Pass。
+- [数据库迁移](ai-dev-standard/references/migration-conventions.md)：迁移不可变、基础字段、回填和发布安全。
+- [配置管理](ai-dev-standard/references/configuration.md)：集中读取、Fail-Fast、环境隔离和 `.env.example`。
+- [日志与调试](ai-dev-standard/references/logging.md)：`tracing`、结构化日志、审计日志和敏感信息。
 - [技术选型参考](ai-dev-standard/references/tech-stack.md)：Rust 默认基线，以及前端、数据库和基础库候选方案。
 - [React 前端规范](ai-dev-standard/references/frontend-react.md)：Vite、Tailwind、shadcn/ui、视觉、性能与测试规则。
 - [PostgreSQL 与 SQLx](ai-dev-standard/references/database-postgres.md)：编译期 SQL、迁移、事务、离线模式和集成测试。
@@ -142,11 +170,12 @@ A 类服务器 Web 在开始业务编码前必须确定：
 
 ## 当前边界
 
-`v0.9` 已建立 Web 开工门禁、Rust/React/SQLx 技术基线、AI Git、架构防腐和机器保洁。以下内容尚未形成具体规范：
+`v0.10` 已建立 Web 开工门禁、Rust/React/SQLx 技术基线、AI Git、架构防腐、机器保洁和六套工程约定。以下内容尚未形成具体规范：
 
 - Rust 项目的具体 workspace、错误处理、日志和测试目录规则。
 - React 状态管理、鉴权页面和复杂表单的项目级模式。
 - Biome、Knip、Clippy 阈值和模块边界的真实应用配置。
+- OpenAPI 生成、Problem Details 中间件和配置校验器的真实项目实现。
 - Web 项目的 Docker、systemd、Nginx 和反向代理具体模板。
 - Ubuntu VM 的自动化创建和配置管理模板。
 - 本地应用的 deb、AppImage、可执行目录或其他打包格式选择。

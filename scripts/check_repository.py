@@ -116,6 +116,34 @@ def check_trailing_whitespace(root: Path) -> list[str]:
     return errors
 
 
+def check_case_collisions(root: Path) -> list[str]:
+    errors = []
+    by_folded_name: dict[str, list[Path]] = {}
+    for path in iter_files(root):
+        rel = path.relative_to(root)
+        by_folded_name.setdefault(str(rel).casefold(), []).append(rel)
+    for paths in by_folded_name.values():
+        if len(paths) > 1:
+            names = ", ".join(str(path) for path in paths)
+            errors.append(f"case-only path collision: {names}")
+    return errors
+
+
+def check_debug_prints(root: Path) -> list[str]:
+    errors = []
+    for path in iter_files(root):
+        if path.suffix not in {".rs", ".ts", ".tsx", ".js", ".jsx"}:
+            continue
+        if any(part in {"fixtures", "generated", "tests", "vendor"} for part in path.parts):
+            continue
+        text = path.read_text(encoding="utf-8", errors="replace")
+        if path.suffix == ".rs" and "dbg!(" in text:
+            errors.append(f"debug macro is forbidden: {path.relative_to(root)}")
+        if path.suffix in {".ts", ".tsx", ".js", ".jsx"} and "console.log(" in text:
+            errors.append(f"console.log is forbidden in production source: {path.relative_to(root)}")
+    return errors
+
+
 def check_markdown(root: Path) -> list[str]:
     errors = []
     for path in iter_files(root):
@@ -152,6 +180,8 @@ def main() -> int:
     errors.extend(check_root(root, allowed))
     errors.extend(check_file_sizes(root))
     errors.extend(check_trailing_whitespace(root))
+    errors.extend(check_case_collisions(root))
+    errors.extend(check_debug_prints(root))
     errors.extend(check_markdown(root))
 
     if errors:

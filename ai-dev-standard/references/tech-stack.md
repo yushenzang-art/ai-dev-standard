@@ -1,6 +1,6 @@
 # 技术选型参考
 
-> 版本：`v0.5`
+> 版本：`v0.6`
 > 状态：Rust 后端、React 前端和 SQLx 强类型数据层已确认；具体部署与运维参数仍需按项目确认。
 
 ## 1. 选型原则
@@ -115,6 +115,7 @@ MySQL/MariaDB 只用于维护既有系统或托管平台强制要求，不作为
 | 中间件 | Tower / tower-http | 与所选 HTTP 框架保持一致 |
 | 序列化 | Serde | 平台协议有明确替代 |
 | 数据校验 | Garde、Validator 或类型化构造器 | 优先让非法状态无法构造 |
+| 配置 | Serde + Envy，或多层配置使用 Figment/Config | 项目只选一种，启动时 Fail-Fast |
 | 错误 | `thiserror` | 应用边界可使用 `anyhow` 汇总上下文 |
 | PostgreSQL/SQLite | SQLx，静态查询编译期检查 | Diesel/ORM 属于项目例外，需记录理由 |
 | 迁移 | SQLx migrations | 其他迁移工具需明确批准，不混用 |

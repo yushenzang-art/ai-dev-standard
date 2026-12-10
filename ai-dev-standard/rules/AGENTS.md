@@ -1,6 +1,6 @@
 # 全局 AI 开发规则
 
-> 版本：`v0.9`
+> 版本：`v0.10`
 > 适用对象：Codex、dsh、Claude Code 及其他读取 `AGENTS.md` 的 coding agent
 > 默认目标：在本地完成构建与验证，将版本化产物部署或安装到目标 Ubuntu 环境
 
@@ -192,7 +192,31 @@ B 类 GUI 默认使用 Tauri + React。自定义 UI 不得因框架选择而变�
 - 删除文件、导出或依赖前必须检查静态引用、动态导入、路由、构建和运行时加载。
 - 每完成一个阶段性功能，创建独立 `chore/cleanup-*` 分支执行只清理、不改业务行为的 Cleanup Pass。
 
-## 11. Git 与检查点
+## 11. 工程约定
+
+- 文件和符号命名必须遵循项目统一规范，禁止在不同 feature 混用风格。
+- React 文件名/目录使用 kebab-case，组件导出使用 PascalCase；Rust 文件使用 snake_case。
+- API JSON 使用 camelCase，数据库使用复数 snake_case，REST 路径使用 kebab-case 复数名词。
+- 有响应体的成功 API 统一返回 `{ data, meta? }`；错误统一使用 RFC 9457 Problem Details 和 `application/problem+json`。
+- HTTP 状态码必须表达真实语义，禁止所有失败返回 200，禁止向客户端透传数据库或堆栈错误。
+- 已共享、已部署或已进入发布产物的迁移禁止修改，只能新增迁移。
+- 普通业务表默认包含 `id`、`created_at`、`updated_at`；软删除才增加 `deleted_at`，PostgreSQL 时间使用 `TIMESTAMPTZ`。
+- 配置只在启动边界集中读取和校验，业务模块禁止散落读取环境变量。
+- 新增配置必须同步 `.env.example`，必填项缺失时启动失败。
+- Rust 服务日志使用 `tracing` JSON；禁止提交 `dbg!` 和生产服务调试打印。
+- 日志默认脱敏，禁止记录密码、Token、Cookie、完整请求体和数据库连接串。
+- `main` 提交使用 Conventional Commits；保留 `test`、`build`、`ci`、`perf` 和 `revert` 类型。
+
+详细规范：
+
+- `ai-dev-standard/references/naming-conventions.md`
+- `ai-dev-standard/references/api-contract.md`
+- `ai-dev-standard/references/migration-conventions.md`
+- `ai-dev-standard/references/configuration.md`
+- `ai-dev-standard/references/logging.md`
+- `ai-dev-standard/references/git-workflow.md`
+
+## 12. Git 与检查点
 
 - 开工前检查工作树，不得覆盖或提交来源不明的用户改动。
 - `main` 必须保持可编译、可测试、可发布；高风险 AI 修改在短任务分支进行。
@@ -205,7 +229,7 @@ B 类 GUI 默认使用 Tauri + React。自定义 UI 不得因框架选择而变�
 - 项目规范、迁移、`.sqlx/`、lockfile 和重要架构决策必须进入版本控制。
 - `main` 接收的提交使用 Conventional Commits；重要 AI 提交记录实际执行过的验证。
 
-## 12. 验证纪律
+## 13. 验证纪律
 
 完成前必须运行项目画像或项目 `AGENTS.md` 中声明的检查，并在适用时覆盖：
 
@@ -221,7 +245,7 @@ B 类 GUI 默认使用 Tauri + React。自定义 UI 不得因框架选择而变�
 
 检查无法运行时，必须说明原因、缺失环境和未覆盖风险，并标记状态，不得声称完成。
 
-## 13. 完成回执
+## 14. 完成回执
 
 每次结束任务时，最终回复必须给出以下信息：
 
@@ -238,7 +262,7 @@ B 类 GUI 默认使用 Tauri + React。自定义 UI 不得因框架选择而变�
 
 只有实际执行过并通过的检查才能写“通过”。没有执行时必须写“未执行”。
 
-## 14. 规则维护
+## 15. 规则维护
 
 - 同类 AI 错误出现两次后，应新增规则或自动检查。
 - 能写成脚本、lint、测试、hook 或 CI 的规则，不应只依赖自然语言。
