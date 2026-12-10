@@ -88,6 +88,12 @@ A 类服务器 Web 在开始业务编码前必须确定：
 
 本仓库同时也是 `ai-dev-standard` Skill。
 
+获取仓库：
+
+```powershell
+git clone https://github.com/yushenzang-art/ai-dev-standard.git
+```
+
 为 Codex、DeepSeek Harness 和 Claude Code 安装用户级 Skill：
 
 ```powershell
