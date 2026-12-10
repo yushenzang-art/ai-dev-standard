@@ -3,6 +3,8 @@
 > 最后更新：`2026-12-11`
 > 当前版本：`v0.7-draft`
 > 当前里程碑：`M5 AI Git 与版本管理`
+> Git 分支：`main`
+> 基线提交：`26a9af6`
 
 ## 当前进度
 
@@ -20,7 +22,7 @@
 | 前端性能与视觉规则 | 已完成初稿 | 已定义 CSS/JS、字体和图片预算，以及现代视觉方向和可访问性要求 |
 | 数据库默认与强类型数据层 | 已完成 | 服务器 PostgreSQL + SQLx；本地 SQLite + SQLx |
 | SQLx 编译与迁移门禁 | 已完成初稿 | 已定义 `query!`、`.sqlx/`、迁移、离线检查和真实数据库测试 |
-| Git 工作流 | 进行中 | 已定义短分支、高频检查点、diff 审查、worktree 和发布标签；等待建立基线提交 |
+| Git 工作流 | 已完成 | 已定义短分支、高频检查点、diff 审查、worktree 和发布标签，并建立基线提交 `26a9af6` |
 | Git 忽略与换行规则 | 已完成 | 已创建 `.gitignore` 和 `.gitattributes` |
 | Rust 安全门禁 | 已完成初稿 | 默认禁止 unsafe，加入格式、Clippy、测试、审计、deny 和锁定构建 |
 | Anneal 适用边界 | 已完成 | 定位为 Alpha 实验性形式化验证，不作为通用生产门禁 |
@@ -69,17 +71,16 @@
 | CR-004 | 2026-12-11 | v0.4-draft | 将后端默认切换为 Rust，加入 Tauri/Vue、SQLx 安全栈和 Anneal 边界 | `README.md`、`PROGRESS.md`、`ai-dev-standard/rules/AGENTS.md`、`ai-dev-standard/references/tech-stack.md`、`ai-dev-standard/references/rust-safety.md`、`ai-dev-standard/templates/PROJECT_PROFILE.md`、`ai-dev-standard/templates/project-AGENTS.md` | 内部链接和代码围栏有效；Rust 默认、unsafe 门禁、Anneal 边界及模板字段一致性检查通过；全局规则 188 行、10.3 KB |
 | CR-005 | 2026-12-11 | v0.5-draft | 将 React + Vite + Tailwind + shadcn/ui 设为前端默认并加入性能视觉规范 | `README.md`、`PROGRESS.md`、`ai-dev-standard/rules/AGENTS.md`、`ai-dev-standard/references/tech-stack.md`、`ai-dev-standard/references/frontend-react.md`、`ai-dev-standard/templates/PROJECT_PROFILE.md`、`ai-dev-standard/templates/project-AGENTS.md` | 内部链接和代码围栏有效；React 路线、构建预算、可访问性、图片和动效规则一致性检查通过；全局规则 188 行、10.4 KB |
 | CR-006 | 2026-12-11 | v0.6-draft | 固定 PostgreSQL + SQLx 强类型数据层并加入编译期、离线和迁移门禁 | `README.md`、`PROGRESS.md`、`ai-dev-standard/rules/AGENTS.md`、`ai-dev-standard/references/tech-stack.md`、`ai-dev-standard/references/database-postgres.md`、`ai-dev-standard/templates/PROJECT_PROFILE.md`、`ai-dev-standard/templates/project-AGENTS.md` | 内部链接和代码围栏有效；SQLx 编译期、离线、迁移、本地 SQLite 边界及模板字段一致性检查通过；全局规则 198 行、10.7 KB |
-| CR-007 | 2026-12-11 | v0.7-draft | 建立 AI 项目 Git 高频检查点、短分支、diff 审查和发布版本规范 | `README.md`、`PROGRESS.md`、`ai-dev-standard/rules/AGENTS.md`、`ai-dev-standard/references/git-workflow.md`、`ai-dev-standard/templates/PROJECT_PROFILE.md`、`ai-dev-standard/templates/project-AGENTS.md`、`.gitignore`、`.gitattributes` | 待验证 |
+| CR-007 | 2026-12-11 | v0.7-draft | 建立 AI 项目 Git 高频检查点、短分支、diff 审查和发布版本规范 | `README.md`、`PROGRESS.md`、`ai-dev-standard/rules/AGENTS.md`、`ai-dev-standard/references/git-workflow.md`、`ai-dev-standard/templates/PROJECT_PROFILE.md`、`ai-dev-standard/templates/project-AGENTS.md`、`.gitignore`、`.gitattributes` | 文档、忽略规则和密钥扫描通过；基线提交 `26a9af6` 已建立 |
 
 ## 下一步
 
 1. 用一个真实的 A 类或 B 类项目完成 `PROJECT_PROFILE.md`。
-2. 初始化当前规范仓库的 `main` 基线提交。
-3. 根据首个应用项目确定 Rust workspace、React 页面结构、PostgreSQL/SQLite 和产物格式。
-4. 建立 Rust、React、SQLite/PostgreSQL 和 SQLx 的完整 CI 门禁。
-5. 补充首个 React Web 或 Tauri 本地应用专项规则。
-6. 实际执行一次本地打包和 Ubuntu 验证。
-7. 确认全局规则内容后，再同步到 Codex、dsh 和 Claude Code。
+2. 根据首个应用项目确定 Rust workspace、React 页面结构、PostgreSQL/SQLite 和产物格式。
+3. 建立 Rust、React、SQLite/PostgreSQL 和 SQLx 的完整 CI 门禁。
+4. 补充首个 React Web 或 Tauri 本地应用专项规则。
+5. 实际执行一次本地打包和 Ubuntu 验证。
+6. 确认全局规则内容后，再同步到 Codex、dsh 和 Claude Code。
 
 ## 同步约定
 
