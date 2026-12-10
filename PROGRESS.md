@@ -6,6 +6,7 @@
 > Git 分支：`main`
 > 基线提交：`26a9af6`
 > GitHub：`https://github.com/yushenzang-art/ai-dev-standard`
+> Release：`https://github.com/yushenzang-art/ai-dev-standard/releases/tag/v0.11.0`
 
 ## 当前进度
 
@@ -104,7 +105,7 @@
 | CR-008 | 2026-12-11 | v0.8-draft | 增加 Web 项目仓库、Ubuntu 验证 VM 和生产环境开工门禁 | `README.md`、`PROGRESS.md`、`.gitignore`、`ai-dev-standard/rules/AGENTS.md`、`ai-dev-standard/references/git-workflow.md`、`ai-dev-standard/references/web-project-kickoff.md`、`ai-dev-standard/templates/PROJECT_PROFILE.md`、`ai-dev-standard/templates/project-AGENTS.md` | 文档链接与代码围栏有效；仓库、VM、生产环境门禁一致性检查通过；密钥扫描无命中 |
 | CR-009 | 2026-12-11 | v0.9-draft | 增加架构防腐红线、决策日志、根目录白名单和机器保洁工具链 | `README.md`、`PROGRESS.md`、`DECISIONS.md`、`.repo-allowlist`、`.gitignore`、`scripts/check_repository.py`、`ai-dev-standard/rules/AGENTS.md`、`ai-dev-standard/references/architecture-guardrails.md`、`ai-dev-standard/references/cleanliness.md`、`ai-dev-standard/references/frontend-react.md`、`ai-dev-standard/references/git-workflow.md`、`ai-dev-standard/references/tech-stack.md`、`ai-dev-standard/templates/DECISIONS.md`、`ai-dev-standard/templates/PROJECT_PROFILE.md`、`ai-dev-standard/templates/project-AGENTS.md` | 仓库检查脚本和 Python 语法通过；Markdown 链接、围栏、尾随空白、根目录白名单和密钥扫描通过 |
 | CR-010 | 2026-12-11 | v0.10-draft | 增加命名、API、迁移、配置、日志和 Commit 六套工程约定 | `README.md`、`PROGRESS.md`、`DECISIONS.md`、`ai-dev-standard/rules/AGENTS.md`、`ai-dev-standard/references/naming-conventions.md`、`api-contract.md`、`migration-conventions.md`、`configuration.md`、`logging.md`、`git-workflow.md`、`database-postgres.md`、`frontend-react.md`、`tech-stack.md`、`ai-dev-standard/templates/PROJECT_PROFILE.md`、`ai-dev-standard/templates/project-AGENTS.md` | 仓库检查脚本和 Python 语法通过；Markdown 链接、围栏、尾随空白、API/迁移/配置/日志/Commit 关键规则一致性检查通过 |
-| CR-011 | 2026-12-11 | v0.11.0 | 打包为可移植 Agent Skill，增加跨工具安装和新项目初始化脚本 | `README.md`、`PROGRESS.md`、`DECISIONS.md`、`.repo-allowlist`、`.gitignore`、`SKILL.md`、`VERSION`、`agents/openai.yaml`、`scripts/skill_deploy.py`、`scripts/init_project.py`、`ai-dev-standard/templates/PROJECT_README.md`、`PROJECT_PROGRESS.md`、`project-repo-allowlist`、`ai-dev-standard/rules/AGENTS.md` | Skill validator、Python 语法、仓库检查、临时 HOME 安装、覆盖备份、Type B 项目初始化、当前用户双目录安装、GitHub 私有仓库推送和 `v0.11.0` tag 通过 |
+| CR-011 | 2026-12-11 | v0.11.0 | 打包为可移植 Agent Skill，增加跨工具安装和新项目初始化脚本 | `README.md`、`PROGRESS.md`、`DECISIONS.md`、`.repo-allowlist`、`.gitignore`、`SKILL.md`、`VERSION`、`agents/openai.yaml`、`scripts/skill_deploy.py`、`scripts/init_project.py`、`ai-dev-standard/templates/PROJECT_README.md`、`PROJECT_PROGRESS.md`、`project-repo-allowlist`、`ai-dev-standard/rules/AGENTS.md` | Skill validator、Python 语法、仓库检查、临时 HOME 安装、覆盖备份、Type B 项目初始化、当前用户双目录安装、GitHub 私有仓库、`v0.11.0` tag 与 Release 通过 |
 
 ## 下一步
 
