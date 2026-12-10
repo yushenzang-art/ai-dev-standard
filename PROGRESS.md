@@ -1,8 +1,8 @@
 # 进度同步
 
 > 最后更新：`2026-12-11`
-> 当前版本：`v0.7-draft`
-> 当前里程碑：`M5 AI Git 与版本管理`
+> 当前版本：`v0.8-draft`
+> 当前里程碑：`M6 Web 开工门禁`
 > Git 分支：`main`
 > 基线提交：`26a9af6`
 
@@ -13,6 +13,7 @@
 | 规范目标与适用范围 | 已完成 | 面向部署到 Ubuntu 服务器或 Ubuntu 目标设备的 AI 辅助开发项目 |
 | 项目类型分类 | 已完成 | 已区分“服务器 Web”和“纯本地应用” |
 | 项目开工信息模型 | 已完成 | 第一版 `PROJECT_PROFILE.md` 已建立 |
+| Web 开工门禁 | 已完成初稿 | 业务编码前要求明确仓库、Ubuntu 验证 VM、构建验收路径和生产环境状态 |
 | 环境与打包门禁 | 已完成初稿 | 要求声明生产、验证、构建环境和打包产物 |
 | 部署、安装与回滚门禁 | 已完成初稿 | 明确构建与部署/安装分离，并要求回滚方案 |
 | 项目级规则模板 | 已完成 | 已提供项目 `AGENTS.md` 模板 |
@@ -46,6 +47,7 @@
 | D-009 | 前端默认使用 React + TypeScript + Vite + Tailwind CSS + shadcn/ui | 已确认 |
 | D-010 | 服务器 Web 默认 PostgreSQL + SQLx 编译期检查；本地应用默认 SQLite + SQLx | 已确认 |
 | D-011 | 使用短分支和任务分支 WIP 检查点，经验证后 squash 进入始终保持可发布的 `main` | 已确认 |
+| D-012 | Web 项目编码前必须确定仓库和 Ubuntu 验证 VM；生产环境可标记未确定但禁止部署 | 已确认 |
 
 ## 待确定事项
 
@@ -72,15 +74,18 @@
 | CR-005 | 2026-12-11 | v0.5-draft | 将 React + Vite + Tailwind + shadcn/ui 设为前端默认并加入性能视觉规范 | `README.md`、`PROGRESS.md`、`ai-dev-standard/rules/AGENTS.md`、`ai-dev-standard/references/tech-stack.md`、`ai-dev-standard/references/frontend-react.md`、`ai-dev-standard/templates/PROJECT_PROFILE.md`、`ai-dev-standard/templates/project-AGENTS.md` | 内部链接和代码围栏有效；React 路线、构建预算、可访问性、图片和动效规则一致性检查通过；全局规则 188 行、10.4 KB |
 | CR-006 | 2026-12-11 | v0.6-draft | 固定 PostgreSQL + SQLx 强类型数据层并加入编译期、离线和迁移门禁 | `README.md`、`PROGRESS.md`、`ai-dev-standard/rules/AGENTS.md`、`ai-dev-standard/references/tech-stack.md`、`ai-dev-standard/references/database-postgres.md`、`ai-dev-standard/templates/PROJECT_PROFILE.md`、`ai-dev-standard/templates/project-AGENTS.md` | 内部链接和代码围栏有效；SQLx 编译期、离线、迁移、本地 SQLite 边界及模板字段一致性检查通过；全局规则 198 行、10.7 KB |
 | CR-007 | 2026-12-11 | v0.7-draft | 建立 AI 项目 Git 高频检查点、短分支、diff 审查和发布版本规范 | `README.md`、`PROGRESS.md`、`ai-dev-standard/rules/AGENTS.md`、`ai-dev-standard/references/git-workflow.md`、`ai-dev-standard/templates/PROJECT_PROFILE.md`、`ai-dev-standard/templates/project-AGENTS.md`、`.gitignore`、`.gitattributes` | 文档、忽略规则和密钥扫描通过；基线提交 `26a9af6` 已建立 |
+| CR-008 | 2026-12-11 | v0.8-draft | 增加 Web 项目仓库、Ubuntu 验证 VM 和生产环境开工门禁 | `README.md`、`PROGRESS.md`、`.gitignore`、`ai-dev-standard/rules/AGENTS.md`、`ai-dev-standard/references/git-workflow.md`、`ai-dev-standard/references/web-project-kickoff.md`、`ai-dev-standard/templates/PROJECT_PROFILE.md`、`ai-dev-standard/templates/project-AGENTS.md` | 文档链接与代码围栏有效；仓库、VM、生产环境门禁一致性检查通过；密钥扫描无命中 |
 
 ## 下一步
 
 1. 用一个真实的 A 类或 B 类项目完成 `PROJECT_PROFILE.md`。
-2. 根据首个应用项目确定 Rust workspace、React 页面结构、PostgreSQL/SQLite 和产物格式。
-3. 建立 Rust、React、SQLite/PostgreSQL 和 SQLx 的完整 CI 门禁。
-4. 补充首个 React Web 或 Tauri 本地应用专项规则。
-5. 实际执行一次本地打包和 Ubuntu 验证。
-6. 确认全局规则内容后，再同步到 Codex、dsh 和 Claude Code。
+2. 对首个 Web 项目创建远程仓库并登记最终 URL。
+3. 创建干净 Ubuntu 验证 VM，记录快照并执行一次恢复验证。
+4. 根据首个应用项目确定 Rust workspace、React 页面结构、PostgreSQL/SQLite 和产物格式。
+5. 建立 Rust、React、SQLite/PostgreSQL 和 SQLx 的完整 CI 门禁。
+6. 补充首个 React Web 或 Tauri 本地应用专项规则。
+7. 实际执行一次本地打包和 Ubuntu 验证。
+8. 确认全局规则内容后，再同步到 Codex、dsh 和 Claude Code。
 
 ## 同步约定
 

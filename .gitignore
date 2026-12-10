@@ -41,6 +41,14 @@ temp/
 # Local worktrees
 .worktrees/
 
+# VM disks and exports
+*.vdi
+*.vmdk
+*.vhd
+*.vhdx
+*.qcow2
+*.ova
+
 # OS and editor state
 .DS_Store
 Thumbs.db

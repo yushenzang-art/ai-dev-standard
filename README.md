@@ -1,8 +1,8 @@
 # AI 开发规范
 
-> 版本：`v0.7-draft`
+> 版本：`v0.8-draft`
 > 更新时间：`2026-12-11`
-> 当前阶段：技术栈基线与 AI Git 版本管理
+> 当前阶段：Web 开工门禁、技术栈与 AI Git 管理
 
 这是一套面向 AI 辅助开发的人工总览与规范入口。它不直接执行检查，也不代替 CI、测试、沙箱或发布系统。
 
@@ -44,14 +44,27 @@ B 类型当前只定义单机应用。若后续需要“本地应用 + 自建服
 
 完整规则见[AI 项目 Git 与版本管理规范](ai-dev-standard/references/git-workflow.md)。
 
+## Web 项目开工门禁
+
+A 类服务器 Web 在开始业务编码前必须确定：
+
+1. 项目仓库的平台、所有者、名称、URL、本地路径和默认分支。
+2. Ubuntu 本地验证 VM 的名称、版本、架构、资源、工具链、数据库和快照恢复方式。
+3. 构建、测试、打包和最终产物的 Ubuntu 冒烟路径。
+
+生产环境可以暂未确定，但必须标记为“未确定”；生产环境缺失会阻塞部署、真实配置接入和“可上线”声明。
+
+完整检查表见[Web 项目开工门禁](ai-dev-standard/references/web-project-kickoff.md)。
+
 ## 项目启动顺序
 
 1. 确认项目属于 A、B，还是需要明确记录的第三种类型。
-2. 复制项目画像模板到目标项目的 `docs/PROJECT_PROFILE.md`。
-3. 填写生产/目标运行环境、本地验证环境、构建环境、打包产物和部署或安装方式。
-4. 为项目根目录填写项目级 `AGENTS.md`，只放该项目特有的命令、边界和约束。
-5. 写明验收标准、测试方式、产物冒烟、部署/安装检查和回滚步骤。
-6. 在完成上述内容后再让 AI 实施生产相关改动。
+2. 确定 Git 托管平台、仓库所有者、名称、URL、本地路径和默认分支，并初始化本地仓库。
+3. 复制项目画像模板到目标项目的 `docs/PROJECT_PROFILE.md`。
+4. Web 项目创建或登记 Ubuntu 验证 VM，并填写生产环境或标记“未确定”。
+5. 为项目根目录填写项目级 `AGENTS.md`，只放该项目特有的命令、边界和约束。
+6. 写明验收标准、测试方式、产物冒烟、部署/安装检查和回滚步骤。
+7. 在完成上述内容后再让 AI 实施生产相关改动。
 
 ## 文件结构
 
@@ -69,7 +82,8 @@ B 类型当前只定义单机应用。若后续需要“本地应用 + 自建服
     │   ├── frontend-react.md
     │   ├── git-workflow.md
     │   ├── rust-safety.md
-    │   └── tech-stack.md
+    │   ├── tech-stack.md
+    │   └── web-project-kickoff.md
     └── templates
         ├── PROJECT_PROFILE.md
         └── project-AGENTS.md
@@ -80,6 +94,7 @@ B 类型当前只定义单机应用。若后续需要“本地应用 + 自建服
 - [React 前端规范](ai-dev-standard/references/frontend-react.md)：Vite、Tailwind、shadcn/ui、视觉、性能与测试规则。
 - [PostgreSQL 与 SQLx](ai-dev-standard/references/database-postgres.md)：编译期 SQL、迁移、事务、离线模式和集成测试。
 - [AI 项目 Git 与版本管理](ai-dev-standard/references/git-workflow.md)：分支、检查点、diff 审查、worktree 和发布标签。
+- [Web 项目开工门禁](ai-dev-standard/references/web-project-kickoff.md)：仓库、Ubuntu 验证 VM、生产环境与产物验收。
 - [Rust 安全与 Anneal](ai-dev-standard/references/rust-safety.md)：Rust 安全门禁、Anneal 能力边界和引入方式。
 - [项目画像模板](ai-dev-standard/templates/PROJECT_PROFILE.md)：每个项目必须首先填写的环境和交付契约。
 - [项目级 AGENTS 模板](ai-dev-standard/templates/project-AGENTS.md)：只保存具体项目的命令、架构边界和特殊规则。
@@ -105,11 +120,12 @@ B 类型当前只定义单机应用。若后续需要“本地应用 + 自建服
 
 ## 当前边界
 
-`v0.7` 已建立项目分类、交付标准、Rust/React/SQLx 技术基线和 AI Git 工作流。以下内容尚未形成具体规范：
+`v0.8` 已建立 Web 开工门禁、Rust/React/SQLx 技术基线和 AI Git 工作流。以下内容尚未形成具体规范：
 
 - Rust 项目的具体 workspace、错误处理、日志和测试目录规则。
 - React 状态管理、鉴权页面和复杂表单的项目级模式。
 - Web 项目的 Docker、systemd、Nginx 和反向代理具体模板。
+- Ubuntu VM 的自动化创建和配置管理模板。
 - 本地应用的 deb、AppImage、可执行目录或其他打包格式选择。
 - 自动检查点提交、Git hooks 和远程分支保护的最终运行策略。
 - 密钥、配置、数据库备份恢复和零停机迁移模板。
