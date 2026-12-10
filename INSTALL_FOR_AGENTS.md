@@ -21,15 +21,15 @@ python scripts/skill_deploy.py doctor
 5. Report every installed path and the version.
 6. Tell the user to fully restart the host application before opening a new conversation if the Skill is not listed.
 
-Installation targets:
+Default installation targets:
 
 ```text
 Codex current:       ~/.agents/skills/ai-dev-standard
-Codex compatibility: ~/.codex/skills/ai-dev-standard
 DeepSeek shared:     ~/.agents/skills/ai-dev-standard
-DeepSeek native:     ~/.dsh/skills/ai-dev-standard
 Claude Code:         ~/.claude/skills/ai-dev-standard
 ```
+
+Compatibility paths `~/.codex/skills/ai-dev-standard` and `~/.dsh/skills/ai-dev-standard` are optional and require `--compat-paths`. Do not install both the primary and compatibility copies unless the host cannot discover the primary path, because duplicate skill names may be listed.
 
 Safety rules:
 
@@ -46,4 +46,4 @@ python scripts/check_repository.py
 python <codex-skill-creator>/scripts/quick_validate.py .
 ```
 
-The expected doctor output contains version `0.11.1`.
+The expected doctor output contains version `0.11.2`.

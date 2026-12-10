@@ -2,7 +2,7 @@
 name: ai-dev-standard
 description: Initialize, audit, or maintain AI-developed software projects using a portable engineering standard. Use when starting a new Web or local Ubuntu project, installing project rules for Codex, DeepSeek Harness, or Claude Code, defining architecture/testing/security/Git policies, or auditing an existing repository for AI-development hygiene.
 metadata:
-  version: "0.11.1"
+  version: "0.11.2"
 ---
 
 # AI Development Standard
@@ -57,13 +57,13 @@ Do not invent production settings. Unknown production values remain explicitly u
 
 ## Install The Skill
 
-Install all currently supported and compatibility locations:
+Default installation uses one discoverable location per agent:
 
 - Codex current user path: `~/.agents/skills/ai-dev-standard`
-- Codex compatibility path: `~/.codex/skills/ai-dev-standard`
 - DeepSeek Harness shared path: `~/.agents/skills/ai-dev-standard`
-- DeepSeek Harness native user path: `~/.dsh/skills/ai-dev-standard`
 - Claude Code personal path: `~/.claude/skills/ai-dev-standard`
+
+Optional compatibility paths are `~/.codex/skills/ai-dev-standard` and `~/.dsh/skills/ai-dev-standard`. Add `--compat-paths` only when the primary location is not discovered; do not install both unless needed, because Codex can list duplicate skill names.
 
 Install for all supported user-level agents:
 
@@ -78,6 +78,7 @@ python <skill-dir>/scripts/skill_deploy.py install --scope project --project-roo
 ```
 
 Use `--dry-run` first when replacing an existing installation. Existing targets require `--force`; forced replacement creates a timestamped backup.
+Backups are written outside the `skills/` discovery roots under a sibling `skill-backups/` directory.
 
 Check installed copies:
 

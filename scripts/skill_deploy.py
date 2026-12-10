@@ -45,6 +45,7 @@ def install_targets(
     tool: str,
     home: Path,
     project_root: Path | None,
+    compat_paths: bool = False,
 ) -> list[Path]:
     if scope == "user":
         agents_target = home / ".agents" / "skills" / SKILL_NAME
@@ -63,10 +64,12 @@ def install_targets(
     targets = []
     if tool in {"all", "codex"}:
         targets.append(agents_target)
-        targets.append(codex_target)
+        if compat_paths:
+            targets.append(codex_target)
     if tool in {"all", "dsh"}:
-        targets.append(dsh_target)
         targets.append(agents_target)
+        if compat_paths:
+            targets.append(dsh_target)
     if tool in {"all", "claude"}:
         targets.append(claude_target)
     return list(dict.fromkeys(targets))
@@ -74,11 +77,13 @@ def install_targets(
 
 def backup_existing(target: Path) -> Path:
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-    backup = target.with_name(f"{target.name}.backup-{stamp}")
+    backup_root = target.parent.parent / "skill-backups" / target.name
+    backup = backup_root / stamp
     suffix = 1
     while backup.exists():
-        backup = target.with_name(f"{target.name}.backup-{stamp}-{suffix}")
+        backup = backup_root / f"{stamp}-{suffix}"
         suffix += 1
+    backup_root.mkdir(parents=True, exist_ok=True)
     os.replace(target, backup)
     return backup
 
@@ -118,6 +123,7 @@ def command_install(args: argparse.Namespace) -> int:
         args.tool,
         Path(args.home).expanduser(),
         project_root,
+        args.compat_paths,
     )
     for target in targets:
         _target, backup = copy_skill(
@@ -133,11 +139,16 @@ def command_install(args: argparse.Namespace) -> int:
 def command_doctor(args: argparse.Namespace) -> int:
     home = Path(args.home).expanduser()
     targets = install_targets("user", "all", home, None)
+    compatibility_targets = install_targets("user", "all", home, None, True)
+    compatibility_only = [target for target in compatibility_targets if target not in targets]
     print(f"Source: {SOURCE_ROOT}")
     print(f"Source version: {read_version()}")
     for target in targets:
         installed = read_version(target) if target.exists() else "not installed"
         print(f"{target}: {installed}")
+    extra_targets = [target for target in compatibility_only if target.exists()]
+    for target in extra_targets:
+        print(f"WARNING compatibility duplicate: {target}: {read_version(target)}")
     return 0
 
 
@@ -157,6 +168,7 @@ def build_parser() -> argparse.ArgumentParser:
     install_parser.add_argument("--home", default=str(Path.home()))
     install_parser.add_argument("--force", action="store_true")
     install_parser.add_argument("--dry-run", action="store_true")
+    install_parser.add_argument("--compat-paths", action="store_true")
     install_parser.set_defaults(handler=command_install)
 
     doctor_parser = subparsers.add_parser("doctor")

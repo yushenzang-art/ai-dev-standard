@@ -1,6 +1,6 @@
 # AI 开发规范
 
-> 版本：`v0.11.1`
+> 版本：`v0.11.2`
 > 更新时间：`2026-12-11`
 > 当前阶段：可移植 Agent Skill 与跨工具部署
 
@@ -114,9 +114,11 @@ python scripts/skill_deploy.py doctor
 
 | 工具 | 用户级 | 项目级 |
 |---|---|---|
-| Codex | `~/.agents/skills/ai-dev-standard` 和 `~/.codex/skills/ai-dev-standard` | `.agents/skills/ai-dev-standard` |
-| DeepSeek Harness | `~/.agents/skills/ai-dev-standard` 和 `~/.dsh/skills/ai-dev-standard` | `.agents/skills` 和 `.dsh/skills` |
+| Codex | `~/.agents/skills/ai-dev-standard` | `.agents/skills/ai-dev-standard` |
+| DeepSeek Harness | `~/.agents/skills/ai-dev-standard` | `.agents/skills/ai-dev-standard` |
 | Claude Code | `~/.claude/skills/ai-dev-standard` | `.claude/skills/ai-dev-standard` |
+
+旧版或特殊环境无法发现主路径时，可加 `--compat-paths` 写入 `~/.codex/skills` 或 `~/.dsh/skills`。不要同时安装主路径和兼容路径，否则 Codex 可能显示多个同名 Skill。备份文件会写入不参与扫描的 `skill-backups/`。
 
 ### 一句话让 Agent 安装
 
@@ -249,7 +251,7 @@ Agent 应执行的安全流程：
 
 ## 当前边界
 
-`v0.11.1` 已建立 Web 开工门禁、Rust/React/SQLx 技术基线、AI Git、架构防腐、机器保洁、六套工程约定和跨工具 Skill 部署。以下内容尚未形成具体规范：
+`v0.11.2` 已建立 Web 开工门禁、Rust/React/SQLx 技术基线、AI Git、架构防腐、机器保洁、六套工程约定和跨工具 Skill 部署。以下内容尚未形成具体规范：
 
 - Rust 项目的具体 workspace、错误处理、日志和测试目录规则。
 - React 状态管理、鉴权页面和复杂表单的项目级模式。
