@@ -48,4 +48,4 @@ python scripts/check_repository.py
 python <codex-skill-creator>/scripts/quick_validate.py .
 ```
 
-The expected doctor output contains version `0.13.0`.
+The expected doctor output contains version `0.14.0`.

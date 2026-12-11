@@ -1,6 +1,6 @@
 # 技术选型参考
 
-> 版本：`v0.6`
+> 版本：`v0.7`
 > 状态：Rust 后端、React 前端和 SQLx 强类型数据层已确认；具体部署与运维参数仍需按项目确认。
 
 ## 1. 选型原则
@@ -57,6 +57,8 @@ Rust 用于换取更严格的类型约束、内存安全、并发安全和可预
 除项目明确例外外，前端默认使用：
 
 > React + TypeScript + Vite + Tailwind CSS + shadcn/ui
+
+默认视觉系统采用[轻量 B2B SaaS Dashboard](ui-style.md)，统一使用其中的色彩、布局、组件和动效 tokens。
 
 补充基线：
 

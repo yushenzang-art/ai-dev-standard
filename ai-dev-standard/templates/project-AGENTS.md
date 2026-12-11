@@ -71,6 +71,11 @@
 
 ## 工程约定
 
+- UI 默认遵循 `ai-dev-standard/references/ui-style.md` 的轻量 B2B SaaS Dashboard 风格。
+- 默认使用蓝色主色、冷灰背景、白色卡片、系统中文字体和 lucide-react 图标。
+- 卡片用于独立信息单元，禁止卡片套卡片和把所有页面区块都变成浮动卡片。
+- 颜色、圆角、阴影、间距和状态必须使用统一语义 tokens。
+- 禁止 `transition-all`、负字距、大面积蓝紫渐变和无语义装饰动画。
 - 命名遵循 `ai-dev-standard/references/naming-conventions.md`。
 - API 成功响应使用 `{ data, meta? }`；错误使用 RFC 9457。
 - OpenAPI 是接口事实来源，前后端类型从契约生成。

@@ -2,7 +2,7 @@
 name: ai-dev-standard
 description: Initialize, audit, or maintain AI-developed software projects using a portable engineering standard. Use when starting a new Web or local Ubuntu project, installing project rules for Codex, DeepSeek Harness, or Claude Code, defining architecture/testing/security/Git policies, or auditing an existing repository for AI-development hygiene.
 metadata:
-  version: "0.13.0"
+  version: "0.14.0"
 ---
 
 # AI Development Standard
@@ -114,6 +114,7 @@ Unless the user or project documents an approved exception:
 
 - Backend: Rust with Axum/Tokio and strong Rust safety gates.
 - Frontend: React + TypeScript + Vite + Tailwind CSS + shadcn/ui.
+- UI style: light B2B SaaS Dashboard with restrained cards, blue primary, cool gray surfaces, and lucide icons.
 - Server database: PostgreSQL + SQLx.
 - Local application database: SQLite + SQLx.
 - Git: short branches, task-branch checkpoints, squash to a releasable `main`.
@@ -129,6 +130,7 @@ Unless the user or project documents an approved exception:
 | Language/framework baseline | `references/tech-stack.md` |
 | Rust safety and Anneal | `references/rust-safety.md` |
 | React visual/performance rules | `references/frontend-react.md` |
+| Default UI style and tokens | `references/ui-style.md` |
 | PostgreSQL/SQLx data layer | `references/database-postgres.md` |
 | Naming | `references/naming-conventions.md` |
 | API and errors | `references/api-contract.md` |

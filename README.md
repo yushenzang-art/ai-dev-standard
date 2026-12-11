@@ -1,6 +1,6 @@
 # AI 开发规范
 
-> 版本：`v0.13.0`
+> 版本：`v0.14.0`
 > 更新时间：`2026-12-11`
 > 当前阶段：可移植 Agent Skill 与跨工具部署
 
@@ -31,6 +31,19 @@ B 类型当前只定义单机应用。若后续需要“本地应用 + 自建服
 | 本地应用数据库 | SQLite + SQLx | 推荐基线 |
 
 完整比较和例外条件见[技术选型参考](ai-dev-standard/references/tech-stack.md)，视觉、性能与测试规则见[React 前端规范](ai-dev-standard/references/frontend-react.md)，数据库规则见[PostgreSQL 与 SQLx](ai-dev-standard/references/database-postgres.md)，unsafe 与 Anneal 边界见[Rust 安全与 Anneal](ai-dev-standard/references/rust-safety.md)。
+
+## 默认 UI 风格
+
+- 轻量 B2B SaaS Dashboard。
+- 冷灰页面背景、白色卡片、蓝色主色。
+- 系统字体栈、紧凑信息密度、克制的 1px 边框和阴影。
+- 卡片圆角 12px，按钮和输入框圆角 8px。
+- 状态使用绿、橙、红语义色，并配合文字或图标。
+- lucide-react 线性图标。
+- 短促入场和交互反馈，禁止 `transition-all`。
+- 禁止卡片套卡片和大面积蓝紫渐变。
+
+完整 tokens、布局、组件、响应式和可访问性规则见[默认 UI 风格](ai-dev-standard/references/ui-style.md)。
 
 ## 默认 Git 工作流
 
@@ -222,6 +235,7 @@ Agent 应执行的安全流程：
     │   ├── naming-conventions.md
     │   ├── rust-safety.md
     │   ├── tech-stack.md
+    │   ├── ui-style.md
     │   └── web-project-kickoff.md
     └── templates
         ├── DECISIONS.md
@@ -245,6 +259,7 @@ Agent 应执行的安全流程：
 - [日志与调试](ai-dev-standard/references/logging.md)：`tracing`、结构化日志、审计日志和敏感信息。
 - [技术选型参考](ai-dev-standard/references/tech-stack.md)：Rust 默认基线，以及前端、数据库和基础库候选方案。
 - [React 前端规范](ai-dev-standard/references/frontend-react.md)：Vite、Tailwind、shadcn/ui、视觉、性能与测试规则。
+- [默认 UI 风格](ai-dev-standard/references/ui-style.md)：B2B SaaS tokens、布局、组件、动效和响应式规则。
 - [PostgreSQL 与 SQLx](ai-dev-standard/references/database-postgres.md)：编译期 SQL、迁移、事务、离线模式和集成测试。
 - [AI 项目 Git 与版本管理](ai-dev-standard/references/git-workflow.md)：分支、检查点、diff 审查、worktree 和发布标签。
 - [Web 项目开工门禁](ai-dev-standard/references/web-project-kickoff.md)：仓库、Ubuntu 验证 VM、生产环境与产物验收。
@@ -277,7 +292,7 @@ Agent 应执行的安全流程：
 
 ## 当前边界
 
-`v0.13.0` 已建立 Web 开工门禁、Rust/React/SQLx 技术基线、AI Git、架构防腐、机器保洁、六套工程约定和跨工具 Skill 部署。以下内容尚未形成具体规范：
+`v0.14.0` 已建立 Web 开工门禁、Rust/React/SQLx 技术基线、AI Git、架构防腐、机器保洁、六套工程约定、默认 UI 风格和跨工具 Skill 部署。以下内容尚未形成具体规范：
 
 - Rust 项目的具体 workspace、错误处理、日志和测试目录规则。
 - React 状态管理、鉴权页面和复杂表单的项目级模式。

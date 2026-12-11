@@ -1,7 +1,7 @@
 # 项目画像
 
 > 项目状态：草稿
-> 画像版本：`v0.10`
+> 画像版本：`v0.14`
 > 最后更新：`YYYY-MM-DD`
 > 负责人：`待填写`
 
@@ -38,6 +38,10 @@ B 类当前仅指纯本地应用，不包含自建服务器联动。若需要本
 | 前端方式 | React SPA / Tauri + React / 其他 |
 | 前端核心栈 | React + TypeScript + Vite + Tailwind CSS + shadcn/ui |
 | 前端测试 | Vitest / React Testing Library / Playwright |
+| UI 默认风格 | 轻量 B2B SaaS Dashboard |
+| UI 主色 | `#3B82F6` |
+| UI 信息密度 | 紧凑 / 标准 / 宽松 |
+| 暗色模式 | 默认不启用 / 需要 |
 | 数据库 | PostgreSQL（A 默认）/ SQLite（B 默认）/ 其他，需写明例外 |
 | 数据库主版本 | 待填写 |
 | 数据库访问方式 | SQLx（默认）/ 其他，需写明例外 |
@@ -324,6 +328,7 @@ B 类型卸载步骤：
 - [ ] PostgreSQL/SQLite、SQLx 编译期查询、离线元数据和迁移命令已记录。
 - [ ] 事务、数据库角色、约束和集成测试已定义。
 - [ ] React 构建产物、样式体积和字体/图片预算已记录。
+- [ ] 默认 UI 风格、主色、信息密度和暗色模式状态已确认。
 - [ ] 文件/函数体积红线、feature 边界和 shared 规则已记录。
 - [ ] 根目录白名单、决策日志和保洁工具已配置。
 - [ ] 命名、API、迁移、配置、日志和 Commit 规范已确认。
